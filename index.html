@@ -1,0 +1,2721 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>П.О.Л.О.Г. — Центры изучения космических явлений</title>
+
+  <style>
+    /* =========================================================
+       ПАЛИТРА ПУБЛИЧНОЙ СТРАНИЦЫ (1)
+       ========================================================= */
+    :root {
+      --bg: #070b10;
+      --panel: #0e151f;
+      --panel-2: #131d2a;
+      --cyan: #00d9e0;
+      --cyan-dim: #0a7f85;
+      --lime: #9dff00;
+      --text: #d6e2ea;
+      --muted: #7a8c99;
+      --border: #1d2b3a;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Segoe UI", Arial, sans-serif;
+      line-height: 1.5;
+    }
+    a { color: var(--cyan); text-decoration: none; }
+    .hidden { display: none !important; }
+
+    /* ========== ПУБЛИЧНЫЙ САЙТ (1) ========== */
+    header.public-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 40px;
+      background: rgba(7, 11, 16, 0.92);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      backdrop-filter: blur(6px);
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      color: var(--cyan);
+      font-size: 20px;
+    }
+    .logo svg { width: 34px; height: 34px; }
+    nav.public-nav {
+      display: flex;
+      gap: 20px;
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    nav.public-nav a { color: var(--muted); transition: color 0.2s; }
+    nav.public-nav a:hover { color: var(--cyan); }
+
+    .service-btn {
+      border: 1px solid var(--lime);
+      color: var(--lime);
+      background: transparent;
+      padding: 8px 14px;
+      font-size: 12px;
+      letter-spacing: 1px;
+      cursor: pointer;
+      text-transform: uppercase;
+      transition: all 0.2s;
+      font-family: inherit;
+    }
+    .service-btn:hover {
+      background: var(--lime);
+      color: #000;
+    }
+
+    .hero {
+      padding: 100px 40px 80px;
+      text-align: center;
+      background: radial-gradient(circle at 50% 0%, rgba(0, 217, 224, 0.08), transparent 60%);
+      border-bottom: 1px solid var(--border);
+    }
+    .hero h1 {
+      font-size: 40px;
+      letter-spacing: 3px;
+      margin-bottom: 18px;
+      color: var(--text);
+    }
+    .hero h1 span { color: var(--cyan); }
+    .hero p {
+      max-width: 720px;
+      margin: 0 auto 30px;
+      color: var(--muted);
+      font-size: 17px;
+    }
+    .hero .cta {
+      display: inline-block;
+      padding: 12px 26px;
+      border: 1px solid var(--cyan);
+      color: var(--cyan);
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      font-size: 13px;
+      transition: 0.2s;
+    }
+    .hero .cta:hover { background: var(--cyan); color: #000; }
+
+    section.public-section {
+      padding: 70px 40px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .section-heading {
+      font-size: 28px;
+      margin-bottom: 35px;
+      color: var(--text);
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 22px;
+    }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      padding: 24px;
+      transition: border-color 0.2s, transform 0.2s;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .card:hover { border-color: var(--cyan-dim); transform: translateY(-3px); }
+    .card h3 { color: var(--cyan); margin-bottom: 10px; font-size: 18px; }
+    .card p { color: var(--muted); font-size: 14px; margin-bottom: 8px; }
+    .card .meta { font-size: 12px; color: var(--text); opacity: 0.8; margin-bottom: 4px; }
+    .status {
+      display: inline-block;
+      margin-top: 14px;
+      font-size: 11px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--lime);
+      border: 1px solid rgba(157, 255, 0, 0.4);
+      padding: 4px 8px;
+      width: fit-content;
+    }
+    .news-list { display: flex; flex-direction: column; gap: 14px; }
+    .news-item {
+      background: var(--panel);
+      border-left: 3px solid var(--cyan);
+      padding: 18px 22px;
+    }
+    .news-item .date {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 6px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    .news-item h4 { font-size: 16px; color: var(--text); margin-bottom: 6px; }
+    .news-item p { font-size: 14px; color: var(--muted); }
+    footer.public-footer {
+      border-top: 1px solid var(--border);
+      padding: 30px 40px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+    }
+    footer.public-footer a { color: var(--cyan); }
+
+    /* ========== ЯРКАЯ ЛАЙМОВАЯ ПЛАШКА ВХОДА ========== */
+    .gate-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(3, 6, 10, 0.88);
+      backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 200;
+    }
+    .gate-box-lime {
+      width: 100%;
+      max-width: 480px;
+      background: #091108;
+      border: 2px solid var(--lime);
+      padding: 32px;
+      box-shadow: 0 0 50px rgba(157, 255, 0, 0.25);
+      font-family: monospace;
+    }
+    .gate-top-lime {
+      color: var(--lime);
+      font-size: 12px;
+      letter-spacing: 2px;
+      margin-bottom: 8px;
+      font-weight: 700;
+    }
+    .gate-box-lime h2 {
+      color: #fff;
+      font-size: 22px;
+      margin-bottom: 10px;
+      letter-spacing: 1px;
+    }
+    .gate-box-lime p {
+      color: #c4d6c0;
+      font-size: 13px;
+      margin-bottom: 18px;
+    }
+    .mirror-block-lime {
+      background: #050a04;
+      border: 1px dashed var(--lime);
+      padding: 14px;
+      margin-bottom: 18px;
+      text-align: center;
+    }
+    .mirror-pass-lime {
+      font-size: 34px;
+      font-weight: 700;
+      letter-spacing: 8px;
+      color: var(--lime);
+      display: inline-block;
+      transform: scaleX(-1);
+      text-shadow: 0 0 14px rgba(157, 255, 0, 0.55);
+      user-select: all;
+    }
+    .mirror-hint-lime {
+      display: block;
+      margin-top: 8px;
+      color: #9dff00;
+      opacity: 0.85;
+      font-size: 11px;
+      letter-spacing: 1px;
+    }
+    .gate-input-row-lime { display: flex; gap: 10px; }
+    .gate-box-lime input {
+      flex: 1;
+      background: #030603;
+      border: 1px solid var(--lime);
+      color: var(--lime);
+      padding: 10px 12px;
+      font-family: monospace;
+      font-size: 15px;
+      outline: none;
+      text-transform: uppercase;
+    }
+    .gate-box-lime input:focus {
+      box-shadow: 0 0 12px rgba(157, 255, 0, 0.4);
+    }
+    .gate-box-lime button {
+      background: var(--lime);
+      border: 1px solid var(--lime);
+      color: #000;
+      padding: 10px 18px;
+      font-family: monospace;
+      font-weight: 700;
+      cursor: pointer;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      transition: 0.2s;
+    }
+    .gate-box-lime button:hover { background: #b7ff33; }
+    .gate-error-lime {
+      color: #ff4d4d;
+      font-size: 12px;
+      margin-top: 12px;
+      min-height: 18px;
+      font-weight: 700;
+    }
+    .gate-back-lime {
+      margin-top: 20px;
+      display: inline-block;
+      font-size: 12px;
+      color: #9dff00;
+      cursor: pointer;
+      background: none;
+      border: none;
+      font-family: monospace;
+      text-decoration: underline;
+    }
+
+    /* =========================================================
+       СЛУЖЕБНАЯ ЧАСТЬ (2)
+       ========================================================= */
+    #secret-layer {
+      --s-bg: #05080c;
+      --s-panel: #0c141d;
+      --s-panel-2: #121d29;
+      --s-cyan: #00d9e0;
+      --s-cyan-soft: #5ce1e6;
+      --s-cyan-dim: #0a7f85;
+      --s-accent: #2dd4bf;
+      --s-text: #f0f6fa;
+      --s-muted: #b8ccd9;
+      --s-border: #243547;
+      --s-danger: #ff0033;
+      --s-danger-soft: #ff3355;
+      --s-danger-dim: #99001f;
+      --s-purple: #c084fc;
+      --s-gold: #facc15;
+
+      min-height: 100vh;
+      background:
+        linear-gradient(rgba(5, 8, 12, 0.97), rgba(5, 8, 12, 0.97)),
+        repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0, 217, 224, 0.03) 2px, rgba(0, 217, 224, 0.03) 4px);
+      color: var(--s-text);
+    }
+
+    .terminal-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding: 14px 30px;
+      border-bottom: 1px solid var(--s-border);
+      background: #05090d;
+      font-family: monospace;
+    }
+    .terminal-brand { color: var(--s-cyan-soft); font-size: 14px; letter-spacing: 2px; font-weight: 700; }
+    .terminal-brand span { color: var(--s-muted); display: block; font-size: 12px; letter-spacing: 1px; margin-top: 2px; }
+    .terminal-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+    .terminal-btn {
+      background: transparent;
+      border: 1px solid var(--s-border);
+      color: var(--s-muted);
+      padding: 7px 12px;
+      font-family: monospace;
+      font-size: 11px;
+      letter-spacing: 1px;
+      cursor: pointer;
+      text-transform: uppercase;
+    }
+    .terminal-btn:hover { border-color: var(--s-cyan); color: var(--s-cyan-soft); }
+    .terminal-btn.save-btn { border-color: var(--s-cyan); color: var(--s-cyan-soft); }
+    .terminal-btn.save-btn:hover { background: var(--s-cyan); color: #041014; }
+
+    /* Вкладки */
+    .terminal-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 12px 30px;
+      background: #070c11;
+      border-bottom: 1px solid var(--s-border);
+      font-family: monospace;
+    }
+    .tab-btn {
+      background: transparent;
+      border: 1px solid var(--s-border);
+      color: var(--s-muted);
+      padding: 8px 16px;
+      font-family: monospace;
+      font-size: 12px;
+      letter-spacing: 1px;
+      cursor: pointer;
+      text-transform: uppercase;
+      transition: 0.2s;
+    }
+    .tab-btn:hover { border-color: var(--s-cyan); color: var(--s-text); }
+    .tab-btn.active {
+      border-color: var(--s-cyan);
+      color: #041014;
+      background: var(--s-cyan);
+      font-weight: 700;
+    }
+
+    .terminal-content { max-width: 1250px; margin: 0 auto; padding: 40px 30px 70px; }
+    .view-page { display: none; }
+    .view-page.active { display: block; }
+
+    /* Таблички */
+    .dash-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+      margin-top: 30px;
+    }
+    .dash-card {
+      background: var(--s-panel);
+      border: 1px solid var(--s-border);
+      padding: 24px;
+      cursor: pointer;
+      transition: 0.2s;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 150px;
+    }
+    .dash-card:hover {
+      border-color: var(--s-cyan);
+      background: var(--s-panel-2);
+      transform: translateY(-2px);
+    }
+    .dash-card h3 {
+      color: var(--s-cyan-soft);
+      font-size: 19px;
+      margin-bottom: 8px;
+    }
+    .dash-card p {
+      color: var(--s-muted);
+      font-size: 14px;
+    }
+    .dash-count {
+      margin-top: 16px;
+      font-family: monospace;
+      font-size: 13px;
+      color: var(--s-cyan-soft);
+      letter-spacing: 1px;
+    }
+
+    .secret-section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      border-bottom: 1px solid var(--s-cyan-dim);
+      padding-bottom: 12px;
+      margin-bottom: 24px;
+    }
+    .secret-section-title {
+      font-family: monospace;
+      font-size: 22px;
+      letter-spacing: 2px;
+      color: var(--s-cyan-soft);
+      text-transform: uppercase;
+      font-weight: 700;
+    }
+    .add-btn {
+      background: transparent;
+      border: 1px solid var(--s-cyan);
+      color: var(--s-cyan-soft);
+      padding: 6px 12px;
+      font-family: monospace;
+      font-size: 12px;
+      cursor: pointer;
+      text-transform: uppercase;
+      font-weight: 700;
+    }
+    .add-btn:hover { background: var(--s-cyan); color: #041014; }
+
+    .back-btn {
+      background: transparent;
+      border: 1px solid var(--s-border);
+      color: var(--s-muted);
+      padding: 6px 12px;
+      font-family: monospace;
+      font-size: 12px;
+      cursor: pointer;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+      display: inline-block;
+    }
+    .back-btn:hover { border-color: var(--s-cyan); color: var(--s-cyan-soft); }
+
+    .secret-card {
+      background: var(--s-panel);
+      border: 1px solid var(--s-border);
+      padding: 0;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+    }
+    .secret-card.clickable { cursor: pointer; }
+    .secret-card:hover { border-color: var(--s-cyan); }
+    .secret-card-img {
+      width: 100%;
+      height: 170px;
+      object-fit: cover;
+      display: block;
+      border-bottom: 1px solid var(--s-border);
+    }
+    .secret-card-body { padding: 20px; flex: 1; display: flex; flex-direction: column; }
+    .secret-card h3 { color: #ffffff; font-size: 18px; margin-bottom: 8px; }
+    .secret-card .meta { font-family: monospace; font-size: 12px; color: var(--s-cyan-soft); margin-bottom: 4px; }
+    .secret-card p { font-size: 15px; color: var(--s-text); margin-top: 10px; white-space: pre-wrap; line-height: 1.55; }
+
+    .badge {
+      display: inline-block;
+      margin-top: 14px;
+      font-family: monospace;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      padding: 4px 10px;
+      width: fit-content;
+      border: 1px solid var(--s-cyan);
+      color: var(--s-cyan-soft);
+    }
+    .badge.danger {
+      border-color: var(--s-danger);
+      color: var(--s-danger);
+      background: rgba(255, 0, 51, 0.1);
+      box-shadow: 0 0 10px rgba(255, 0, 51, 0.25);
+    }
+    .badge.cyan { border-color: var(--s-cyan); color: var(--s-cyan-soft); }
+    .badge.purple { border-color: var(--s-purple); color: var(--s-purple); }
+    .badge.gold { border-color: var(--s-gold); color: var(--s-gold); }
+
+    .card-admin-bar {
+      display: flex;
+      gap: 8px;
+      padding: 10px 20px;
+      border-top: 1px solid var(--s-border);
+      background: #070d14;
+      justify-content: flex-end;
+      flex-wrap: wrap;
+    }
+    .admin-mini-btn {
+      background: transparent;
+      border: 1px solid var(--s-border);
+      color: var(--s-muted);
+      font-family: monospace;
+      font-size: 11px;
+      padding: 4px 8px;
+      cursor: pointer;
+    }
+    .admin-mini-btn:hover { border-color: var(--s-cyan); color: var(--s-cyan-soft); }
+    .admin-mini-btn.del:hover { border-color: var(--s-danger); color: var(--s-danger); }
+
+    /* Детальная страница станции */
+    .station-banner {
+      width: 100%;
+      max-height: 340px;
+      object-fit: cover;
+      border: 1px solid var(--s-border);
+      display: block;
+      margin-bottom: 22px;
+    }
+    .station-info-box {
+      background: var(--s-panel);
+      border: 1px solid var(--s-border);
+      padding: 24px;
+      margin-bottom: 24px;
+    }
+    .station-info-box h2 {
+      color: #ffffff;
+      font-size: 24px;
+      margin-bottom: 12px;
+    }
+    .station-info-box .meta {
+      font-family: monospace;
+      color: var(--s-cyan-soft);
+      font-size: 13px;
+      margin-bottom: 6px;
+    }
+    .station-info-box .desc {
+      color: var(--s-text);
+      font-size: 16px;
+      margin-top: 14px;
+      line-height: 1.6;
+      white-space: pre-wrap;
+    }
+    .station-info-box .task {
+      margin-top: 16px;
+      padding: 12px 16px;
+      background: #070d14;
+      border-left: 3px solid var(--s-cyan);
+      color: var(--s-text);
+      font-size: 15px;
+    }
+
+    /* About blocks */
+    .about-block {
+      background: var(--s-panel);
+      border: 1px solid var(--s-border);
+      padding: 24px;
+      margin-bottom: 22px;
+    }
+    .about-block h3 {
+      color: var(--s-cyan-soft);
+      font-family: monospace;
+      font-size: 16px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--s-border);
+      padding-bottom: 8px;
+    }
+    .about-block p {
+      color: var(--s-text);
+      font-size: 15px;
+      margin-bottom: 10px;
+      line-height: 1.65;
+    }
+    .about-block ul { list-style: none; padding: 0; }
+    .about-block ul li {
+      color: var(--s-text);
+      font-size: 15px;
+      margin-bottom: 10px;
+      padding-left: 18px;
+      position: relative;
+      line-height: 1.55;
+    }
+    .about-block ul li::before {
+      content: "—";
+      position: absolute;
+      left: 0;
+      color: var(--s-cyan-soft);
+    }
+    .about-block strong { color: #ffffff; }
+
+    .threat-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px;
+      margin: 14px 0 22px;
+    }
+    .threat-item {
+      background: #070d14;
+      border: 1px solid var(--s-border);
+      padding: 12px 14px;
+      font-family: monospace;
+    }
+    .threat-item .t-name {
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      margin-bottom: 4px;
+    }
+    .threat-item .t-desc {
+      font-size: 12px;
+      color: var(--s-muted);
+      font-family: "Segoe UI", Arial, sans-serif;
+      line-height: 1.4;
+    }
+    .t-spektr { border-color: var(--s-cyan); color: var(--s-cyan-soft); }
+    .t-ametist { border-color: var(--s-purple); color: var(--s-purple); }
+    .t-vasilisk {
+      border-color: var(--s-danger);
+      color: var(--s-danger);
+      background: rgba(255, 0, 51, 0.07);
+      box-shadow: 0 0 12px rgba(255, 0, 51, 0.2);
+    }
+    .t-boing { border-color: var(--s-gold); color: var(--s-gold); }
+
+    /* ========== КАРТОЧКИ УРОВНЕЙ УГРОЗЫ (СУЩНОСТИ) ========== */
+    .threat-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 22px;
+    }
+    .threat-level-card {
+      position: relative;
+      background: var(--s-panel);
+      border: 1px solid var(--s-border);
+      padding: 26px 24px 22px;
+      cursor: pointer;
+      overflow: hidden;
+      transition: transform 0.2s, background 0.2s;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 200px;
+    }
+    .threat-level-card::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 4px;
+      background: currentColor;
+      opacity: 0.85;
+    }
+    .threat-level-card .bg-glyph {
+      position: absolute;
+      right: -12px;
+      bottom: -32px;
+      font-size: 130px;
+      font-family: monospace;
+      font-weight: 700;
+      opacity: 0.08;
+      color: currentColor;
+      pointer-events: none;
+      line-height: 1;
+      user-select: none;
+    }
+    .threat-level-card h3 {
+      font-family: monospace;
+      font-size: 22px;
+      letter-spacing: 3px;
+      margin-bottom: 8px;
+      color: currentColor;
+      font-weight: 700;
+    }
+    .threat-level-card .lvl-desc {
+      color: var(--s-muted);
+      font-size: 13.5px;
+      line-height: 1.5;
+      margin-bottom: 16px;
+      position: relative;
+      z-index: 1;
+    }
+    .threat-level-card .lvl-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: monospace;
+      font-size: 12px;
+      position: relative;
+      z-index: 1;
+    }
+    .threat-level-card .lvl-count {
+      color: currentColor;
+      font-weight: 700;
+      letter-spacing: 1px;
+    }
+    .threat-level-card .lvl-arrow {
+      color: currentColor;
+      letter-spacing: 1px;
+      opacity: 0.85;
+    }
+    .threat-level-card:hover {
+      transform: translateY(-3px);
+      background: var(--s-panel-2);
+    }
+
+    .threat-level-card.lvl-spektr {
+      color: var(--s-cyan-soft);
+      border-color: rgba(0, 217, 224, 0.35);
+    }
+    .threat-level-card.lvl-spektr:hover {
+      border-color: var(--s-cyan);
+      box-shadow: 0 0 22px rgba(0, 217, 224, 0.15);
+    }
+
+    .threat-level-card.lvl-ametist {
+      color: var(--s-purple);
+      border-color: rgba(192, 132, 252, 0.4);
+    }
+    .threat-level-card.lvl-ametist:hover {
+      border-color: var(--s-purple);
+      box-shadow: 0 0 22px rgba(192, 132, 252, 0.18);
+    }
+
+    .threat-level-card.lvl-vasilisk {
+      color: var(--s-danger);
+      border-color: rgba(255, 0, 51, 0.55);
+      box-shadow: 0 0 24px rgba(255, 0, 51, 0.14);
+    }
+    .threat-level-card.lvl-vasilisk:hover {
+      border-color: var(--s-danger);
+      box-shadow: 0 0 32px rgba(255, 0, 51, 0.3);
+      background: #14090d;
+    }
+
+    .threat-level-card.lvl-boing {
+      color: var(--s-gold);
+      border-color: rgba(250, 204, 21, 0.45);
+    }
+    .threat-level-card.lvl-boing:hover {
+      border-color: var(--s-gold);
+      box-shadow: 0 0 22px rgba(250, 204, 21, 0.18);
+    }
+
+    /* ========== АРХИВ: КАРТОЧКИ КАТЕГОРИЙ ========== */
+    .archive-cat-card {
+      position: relative;
+      background: var(--s-panel);
+      border: 1px solid var(--s-border);
+      padding: 24px 22px 20px;
+      cursor: pointer;
+      overflow: hidden;
+      transition: transform 0.2s, background 0.2s;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 190px;
+    }
+    .archive-cat-card::before {
+      content: "";
+      position: absolute;
+      left: 0; top: 0; bottom: 0;
+      width: 4px;
+      background: currentColor;
+      opacity: 0.85;
+    }
+    .archive-cat-card .cat-code {
+      font-family: monospace;
+      font-size: 11px;
+      letter-spacing: 2px;
+      padding: 3px 8px;
+      border: 1px solid currentColor;
+      width: fit-content;
+      margin-bottom: 12px;
+      opacity: 0.9;
+    }
+    .archive-cat-card h3 {
+      font-family: monospace;
+      font-size: 18px;
+      letter-spacing: 1.5px;
+      margin-bottom: 8px;
+      color: currentColor;
+      text-transform: uppercase;
+    }
+    .archive-cat-card .cat-desc {
+      color: var(--s-muted);
+      font-size: 13.5px;
+      line-height: 1.5;
+      margin-bottom: 16px;
+    }
+    .archive-cat-card .lvl-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: monospace;
+      font-size: 12px;
+    }
+    .archive-cat-card .lvl-count {
+      color: currentColor;
+      font-weight: 700;
+      letter-spacing: 1px;
+    }
+    .archive-cat-card .lvl-arrow {
+      color: currentColor;
+      letter-spacing: 1px;
+      opacity: 0.85;
+    }
+    .archive-cat-card:hover {
+      transform: translateY(-3px);
+      background: var(--s-panel-2);
+      border-color: currentColor;
+    }
+    .cat-otch { color: var(--s-cyan-soft); }
+    .cat-ols { color: var(--s-accent); }
+    .cat-tr { color: var(--s-cyan-soft); }
+    .cat-dv { color: var(--s-gold); }
+    .cat-ns { color: var(--s-purple); }
+    .cat-bng { color: var(--s-danger); }
+    .cat-sz { color: var(--s-muted); }
+
+    /* ========== АРХИВ: ЛИСТ ДОКУМЕНТА ========== */
+    .doc-paper {
+      background: #0a1118;
+      border: 1px solid var(--s-border);
+      padding: 34px 36px;
+      position: relative;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    .doc-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 16px;
+      border-bottom: 1px solid var(--s-border);
+      padding-bottom: 16px;
+      margin-bottom: 22px;
+      font-family: monospace;
+    }
+    .doc-stamp {
+      border: 2px solid var(--s-danger);
+      color: var(--s-danger);
+      padding: 4px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      transform: rotate(-2deg);
+      display: inline-block;
+    }
+    .doc-stamp.neutral {
+      border-color: var(--s-cyan);
+      color: var(--s-cyan-soft);
+      transform: none;
+    }
+    .doc-meta {
+      text-align: right;
+      color: var(--s-muted);
+      font-size: 12px;
+      line-height: 1.7;
+    }
+    .doc-meta strong {
+      color: var(--s-cyan-soft);
+      font-weight: 700;
+    }
+    .doc-title {
+      font-size: 24px;
+      color: #ffffff;
+      margin-bottom: 10px;
+      line-height: 1.3;
+    }
+    .doc-short {
+      color: var(--s-cyan-soft);
+      font-size: 14px;
+      font-family: monospace;
+      margin-bottom: 22px;
+      padding: 10px 14px;
+      background: #070d14;
+      border-left: 3px solid var(--s-cyan);
+    }
+    .doc-image {
+      width: 100%;
+      max-height: 360px;
+      object-fit: cover;
+      border: 1px solid var(--s-border);
+      margin-bottom: 22px;
+      display: block;
+    }
+    .doc-body {
+      color: var(--s-text);
+      font-size: 16px;
+      line-height: 1.75;
+      white-space: pre-wrap;
+      margin-bottom: 28px;
+    }
+    .doc-footer {
+      border-top: 1px solid var(--s-border);
+      padding-top: 16px;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-family: monospace;
+      font-size: 13px;
+      color: var(--s-muted);
+    }
+    .doc-footer strong {
+      color: #ffffff;
+    }
+
+    /* Модалка */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.82);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 100;
+    }
+    .modal-box {
+      width: 100%;
+      max-width: 600px;
+      background: #0c141d;
+      border: 1px solid var(--s-cyan);
+      padding: 24px;
+      font-family: monospace;
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+    .modal-box h3 { color: var(--s-cyan-soft); margin-bottom: 16px; font-size: 17px; letter-spacing: 1px; }
+    .form-group { margin-bottom: 12px; }
+    .form-group label { display: block; color: var(--s-muted); font-size: 12px; margin-bottom: 4px; text-transform: uppercase; }
+    .form-group input, .form-group textarea, .form-group select {
+      width: 100%;
+      background: #04070a;
+      border: 1px solid var(--s-border);
+      color: #ffffff;
+      padding: 8px 10px;
+      font-family: "Segoe UI", Arial, sans-serif;
+      font-size: 14px;
+      outline: none;
+    }
+    .form-group input:focus, .form-group textarea:focus, .form-group select:focus {
+      border-color: var(--s-cyan);
+    }
+    .form-group textarea { min-height: 80px; resize: vertical; }
+    .form-group textarea.tall { min-height: 180px; }
+    .modal-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 18px; }
+    .modal-actions button {
+      background: transparent;
+      border: 1px solid var(--s-border);
+      color: var(--s-muted);
+      padding: 8px 14px;
+      font-family: monospace;
+      cursor: pointer;
+      text-transform: uppercase;
+      font-size: 12px;
+    }
+    .modal-actions button.save { border-color: var(--s-cyan); color: var(--s-cyan-soft); }
+    .modal-actions button.save:hover { background: var(--s-cyan); color: #041014; }
+    .modal-actions button:hover { border-color: var(--s-cyan-dim); color: #ffffff; }
+    .img-preview { max-width: 100%; max-height: 140px; margin-top: 8px; border: 1px solid var(--s-border); display: block; }
+
+    @media (max-width: 900px) {
+      header.public-header { flex-wrap: wrap; gap: 12px; padding: 16px 20px; }
+      nav.public-nav { flex-wrap: wrap; gap: 12px; order: 3; width: 100%; justify-content: center; }
+      .hero h1 { font-size: 28px; }
+      section.public-section { padding: 50px 20px; }
+      .terminal-content { padding: 30px 20px 60px; }
+      .doc-paper { padding: 22px 18px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- =========================================================
+       СТРАНИЦА 1: ПУБЛИЧНЫЙ САЙТ (ПРИКРЫТИЕ)
+       ========================================================= -->
+  <div id="public-layer">
+    <header class="public-header">
+      <div class="logo">
+        <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="32" cy="32" r="28" stroke="#00d9e0" stroke-width="2"/>
+          <path d="M12 36c8-12 32-12 40 0" stroke="#00d9e0" stroke-width="2"/>
+          <circle cx="32" cy="32" r="4" fill="#00d9e0"/>
+        </svg>
+        П.О.Л.О.Г.
+      </div>
+      <nav class="public-nav">
+        <a href="#about">О структуре</a>
+        <a href="#phenomena">Научные явления</a>
+        <a href="#telemetry">Телеметрия</a>
+        <a href="#news">Новости</a>
+        <a href="#contacts">Контакты</a>
+      </nav>
+      <button class="service-btn" onclick="openLimeGate()">Служебный вход</button>
+    </header>
+
+    <div class="hero">
+      <h1>П.О.Л.О.Г. <span>ЦЕНТРЫ ИЗУЧЕНИЯ КОСМИЧЕСКИХ ЯВЛЕНИЙ</span></h1>
+      <p>Сеть наземных исследовательских станций и приёмных комплексов. Наблюдение за космическими явлениями, регистрация фоновых излучений и обеспечение дальней связи между объектами сети.</p>
+      <a href="#phenomena" class="cta">Научные направления</a>
+    </div>
+
+    <section class="public-section" id="about">
+      <h2 class="section-heading">О структуре</h2>
+      <p style="color: var(--muted); max-width: 780px; margin-bottom: 12px;">
+        П.О.Л.О.Г. — сеть специализированных центров и астрономических станций, распределённых по горным и малонаселённым районам. Основной профиль деятельности — изучение космических явлений, регистрация сигналов и поддержание бесперебойного канала связи между комплексами.
+      </p>
+      <p style="color: var(--muted); max-width: 780px;">
+        Каждый центр оснащён приёмным комплексом-отражателем и автономным техническим блоком. Большая часть оборудования и вычислительных мощностей размещена в защищённых подземных секторах для обеспечения стабильной работы при любых внешних условиях.
+      </p>
+    </section>
+
+    <section class="public-section" id="phenomena">
+      <h2 class="section-heading">Научные явления</h2>
+      <div class="grid">
+        <div class="card">
+          <div>
+            <h3>Космическая погода</h3>
+            <div class="meta">Направление: геофизика и магнитосфера</div>
+            <p style="margin-top: 10px;">Регистрация возмущений магнитного поля, солнечной активности и вариаций верхних слоёв атмосферы.</p>
+          </div>
+          <span class="status">Мониторинг</span>
+        </div>
+        <div class="card">
+          <div>
+            <h3>Фоновые излучения</h3>
+            <div class="meta">Направление: радиоспектрометрия</div>
+            <p style="margin-top: 10px;">Непрерывный замер фоновых электромагнитных и волновых колебаний в широком диапазоне частот.</p>
+          </div>
+          <span class="status">Мониторинг</span>
+        </div>
+        <div class="card">
+          <div>
+            <h3>Атмосферная оптика</h3>
+            <div class="meta">Направление: высотные наблюдения</div>
+            <p style="margin-top: 10px;">Фиксация аномальных свечений, оптических искажений и рефракции в верхних слоях атмосферы.</p>
+          </div>
+          <span class="status">Мониторинг</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="public-section" id="telemetry">
+      <h2 class="section-heading">Телеметрия и обзоры неба</h2>
+      <div class="news-list">
+        <div class="news-item">
+          <div class="date">Сводка сети · Автоматический отчёт</div>
+          <h4>Показатели приёмных комплексов в пределах нормы</h4>
+          <p>Станции вышли на плановую пропускную способность. Зафиксирован стабильный уровень фонового шума, критических отклонений не выявлено.</p>
+        </div>
+        <div class="news-item">
+          <div class="date">Атмосферный сектор · Обзор</div>
+          <h4>Кратковременное усиление волнового фона в восточном секторе</h4>
+          <p>Зафиксирован локальный всплеск в диапазоне низких частот. Проведена плановая калибровка отражателя, данные переданы в аналитический блок.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="public-section" id="news">
+      <h2 class="section-heading">Новости и наблюдения</h2>
+      <div class="news-list">
+        <div class="news-item">
+          <div class="date">Плановые работы</div>
+          <h4>Обновление приёмной аппаратуры на узловых станциях</h4>
+          <p>Специалисты технического блока завершили профилактику антенных систем и проверку линий ретрансляции сигнала.</p>
+        </div>
+        <div class="news-item">
+          <div class="date">Научная сводка</div>
+          <h4>Анализ ночных спектров и космической погоды за отчётный период</h4>
+          <p>Собраны данные с горных станций. Уровень помех минимален, чувствительность комплексов соответствует расчётным показателям.</p>
+        </div>
+      </div>
+    </section>
+
+    <footer class="public-footer" id="contacts">
+      <p>© П.О.Л.О.Г. — Центры изучения космических явлений.</p>
+      <p style="margin-top: 8px;">Контактный центр сети · <a href="#">Политика конфиденциальности</a></p>
+    </footer>
+  </div>
+
+  <!-- ЯРКАЯ ЛАЙМОВАЯ ПЛАШКА ВХОДА -->
+  <div id="lime-gate-overlay" class="gate-overlay hidden">
+    <div class="gate-box-lime">
+      <div class="gate-top-lime">ЗАЩИЩЁННЫЙ КАНАЛ П.О.Л.О.Г.</div>
+      <h2>ВНУТРЕННИЙ ТЕРМИНАЛ</h2>
+      <p>Доступ разрешён только уполномоченному персоналу. Введите код допуска. Все попытки входа фиксируются службой ОЛС.</p>
+
+      <div class="mirror-block-lime">
+        <div class="mirror-pass-lime" title="Отражение">ПОЛОГ</div>
+        <span class="mirror-hint-lime">Отражение узла связи: проверьте зеркало.</span>
+      </div>
+
+      <div class="gate-input-row-lime">
+        <input type="text" id="access-code" placeholder="КОД ДОСТУПА" autocomplete="off" onkeydown="if(event.key==='Enter') checkAccess()">
+        <button onclick="checkAccess()">Войти</button>
+      </div>
+      <div class="gate-error-lime" id="gate-error"></div>
+      <button class="gate-back-lime" onclick="closeLimeGate()">← Вернуться на публичный сайт</button>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       СТРАНИЦА 2: ЗАКРЫТЫЙ ТЕРМИНАЛ ПОЛОГа
+       ========================================================= -->
+  <div id="secret-layer" class="hidden">
+
+    <div id="terminal-screen">
+      <div class="terminal-topbar">
+        <div class="terminal-brand">
+          П.О.Л.О.Г. — ВНУТРЕННИЙ РЕЕСТР
+          <span>Подразделение Оперативной Ликвидации Открытых Гнёзд</span>
+        </div>
+        <div class="terminal-actions">
+          <button class="terminal-btn save-btn" onclick="downloadHTML()">Скачать index.html</button>
+          <button class="terminal-btn" onclick="downloadJSON()">Резерв JSON</button>
+          <button class="terminal-btn" onclick="lockTerminal()">Заблокировать</button>
+          <button class="terminal-btn" onclick="closeSecretLayer()">Выйти на сайт</button>
+        </div>
+      </div>
+
+      <!-- Вкладки -->
+      <div class="terminal-tabs">
+        <button class="tab-btn active" data-tab="about" onclick="switchView('about')">О ПОЛОГе</button>
+        <button class="tab-btn" data-tab="entities" onclick="switchView('entities')">Сущности</button>
+        <button class="tab-btn" data-tab="stations" onclick="switchView('stations')">Станции</button>
+        <button class="tab-btn" data-tab="archive" onclick="switchView('archive')">Архив</button>
+      </div>
+
+      <div class="terminal-content">
+
+        <!-- О ПОЛОГе -->
+        <div id="view-about" class="view-page active">
+          <div class="secret-section-header">
+            <div class="secret-section-title">ОБЩАЯ СВОДКА О КОРПОРАЦИИ П.О.Л.О.Г.</div>
+          </div>
+
+          <div class="about-block">
+            <h3>Статус организации</h3>
+            <p>
+              <strong>П.О.Л.О.Г.</strong> — закрытая надгосударственная корпорация, действующая вне официальных границ и подчинения. Создана по решению <strong>ВСЕОТЦОВ</strong> для сохранения жизни и поддержания хрупкого баланса мира.
+            </p>
+            <p>
+              Официально для внешнего мира организация представляет собой сеть научных центров изучения космических явлений. Фактически является последним рубежом обороны человечества от угроз, о которых обычные люди не должны знать.
+            </p>
+          </div>
+
+          <div class="about-block">
+            <h3>Главная задача</h3>
+            <p>
+              Ликвидация биологических, энергетических и иных угроз, подвергающих опасности жизнь и человеческий вид, появляющихся из открытых гнёзд.
+            </p>
+          </div>
+
+          <div class="about-block">
+            <h3>Принципы работы</h3>
+            <ul>
+              <li><strong>Максимальная скрытность.</strong> Работа осуществляется через подкуп СМИ, контролируемые «утечки», а также легенды об авариях и выбросах.</li>
+              <li><strong>Симбиоз, где возможно.</strong> Особо опасные и агрессивные сущности подлежат ликвидации. Дружественных сущностей берут под контроль для обеспечения союза.</li>
+              <li><strong>Изучение — только для понимания.</strong> Исследовательские подразделения изучают сущностей, чтобы знать их уязвимости и способы ликвидации. Лабораторные опыты над тварями не являются самоцелью.</li>
+            </ul>
+          </div>
+
+          <div class="about-block">
+            <h3>Структура подразделений и уровни угрозы</h3>
+
+            <p style="margin-bottom: 10px;"><strong>Классификация уровней угрозы открытых гнёзд и сущностей:</strong></p>
+            <div class="threat-grid">
+              <div class="threat-item t-spektr">
+                <div class="t-name">СПЕКТР</div>
+                <div class="t-desc">Слабый уровень угрозы. Локальные проявления, стандартная зачистка.</div>
+              </div>
+              <div class="threat-item t-ametist">
+                <div class="t-name">АМЕТИСТ</div>
+                <div class="t-desc">Средний уровень угрозы. Требует усиленной подготовки и тактики.</div>
+              </div>
+              <div class="threat-item t-vasilisk">
+                <div class="t-name">ВАСИЛИСК</div>
+                <div class="t-desc">Тяжёлый уровень угрозы. Высокая опасность, привлекаются элитные силы.</div>
+              </div>
+              <div class="threat-item t-boing">
+                <div class="t-name">БОИНГ</div>
+                <div class="t-desc">Неизвестный уровень. Ситуация неясна, параметры угрозы не определены.</div>
+              </div>
+            </div>
+
+            <ul>
+              <li><strong>Группа зачистки (ГЗ)</strong> — занимается слабым уровнем угрозы (СПЕКТР) и по ситуации средним (АМЕТИСТ).</li>
+              <li><strong>Элитная группа зачистки (ЭГЗ)</strong> — занимается средним уровнем угрозы (АМЕТИСТ) и по ситуации тяжёлым (ВАСИЛИСК).</li>
+              <li><strong>Группа отлова (ГО)</strong> — занимается отловом и доставкой особых сущностей для симбиоза или исследований.</li>
+              <li><strong>ОЛС (Обязательный Личный Состав)</strong> — персонал прикрытия (астрономы и технические специалисты), обслуживающий центры связи и передачи информации.</li>
+              <li><strong>ЛСУ (Личный Состав Учёных)</strong> — научный биом. Занимается изучением сущностей, модернизацией бойцов и снаряжения, а также прочими научными работами.</li>
+              <li><strong>ИГ (Исследовательская группа)</strong> — разведка и глобальный контроль в мире для предотвращения инцидентов и казусных ситуаций.</li>
+              <li><strong>СГУ (Специальная группа уничтожения)</strong> — элита корпорации. Занимается тяжёлым уровнем (ВАСИЛИСК) и редко неизвестным (БОИНГ).</li>
+            </ul>
+          </div>
+
+          <div class="dash-grid">
+            <div class="dash-card" onclick="switchView('entities')">
+              <div>
+                <h3>Сущности и гнёзда</h3>
+                <p>Реестр открытых гнёзд и сущностей по уровням угрозы.</p>
+              </div>
+              <div class="dash-count" id="count-entities">ЗАПИСЕЙ: 0</div>
+            </div>
+
+            <div class="dash-card" onclick="switchView('stations')">
+              <div>
+                <h3>Станции и подразделения</h3>
+                <p>Узлы сети, их задачи, состав групп и личный состав каждого отряда.</p>
+              </div>
+              <div class="dash-count" id="count-stations">ЗАПИСЕЙ: 0</div>
+            </div>
+
+            <div class="dash-card" onclick="switchView('archive')">
+              <div>
+                <h3>Закрытый архив</h3>
+                <p>Протоколы, отчёты по операциям и служебные памятки скрытности.</p>
+              </div>
+              <div class="dash-count" id="count-archive">ЗАПИСЕЙ: 0</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- СУЩНОСТИ: ОБЗОР УРОВНЕЙ -->
+        <div id="view-entities" class="view-page">
+          <div class="secret-section-header">
+            <div class="secret-section-title">РЕЕСТР СУЩНОСТЕЙ ПО УРОВНЯМ УГРОЗЫ</div>
+          </div>
+          <p style="color:var(--s-muted); font-size:14px; margin-bottom:22px;">
+            Выберите уровень угрозы, чтобы открыть реестр сущностей соответствующей категории.
+          </p>
+
+          <div class="threat-cards-grid">
+            <div class="threat-level-card lvl-spektr" onclick="openEntityLevel('СПЕКТР')">
+              <span class="bg-glyph">С</span>
+              <div>
+                <h3>СПЕКТР</h3>
+                <div class="lvl-desc">Слабый уровень угрозы. Локальные проявления, стандартная зачистка силами ГЗ.</div>
+              </div>
+              <div class="lvl-footer">
+                <span class="lvl-count" id="count-spektr">СУЩНОСТЕЙ: 0</span>
+                <span class="lvl-arrow">ОТКРЫТЬ →</span>
+              </div>
+            </div>
+
+            <div class="threat-level-card lvl-ametist" onclick="openEntityLevel('АМЕТИСТ')">
+              <span class="bg-glyph">А</span>
+              <div>
+                <h3>АМЕТИСТ</h3>
+                <div class="lvl-desc">Средний уровень угрозы. Требует усиленной подготовки и тактики, подключаются ЭГЗ.</div>
+              </div>
+              <div class="lvl-footer">
+                <span class="lvl-count" id="count-ametist">СУЩНОСТЕЙ: 0</span>
+                <span class="lvl-arrow">ОТКРЫТЬ →</span>
+              </div>
+            </div>
+
+            <div class="threat-level-card lvl-vasilisk" onclick="openEntityLevel('ВАСИЛИСК')">
+              <span class="bg-glyph">В</span>
+              <div>
+                <h3>ВАСИЛИСК</h3>
+                <div class="lvl-desc">Тяжёлый уровень угрозы. Высокая опасность, привлекаются элитные силы и СГУ.</div>
+              </div>
+              <div class="lvl-footer">
+                <span class="lvl-count" id="count-vasilisk">СУЩНОСТЕЙ: 0</span>
+                <span class="lvl-arrow">ОТКРЫТЬ →</span>
+              </div>
+            </div>
+
+            <div class="threat-level-card lvl-boing" onclick="openEntityLevel('БОИНГ')">
+              <span class="bg-glyph">Б</span>
+              <div>
+                <h3>БОИНГ</h3>
+                <div class="lvl-desc">Неизвестный уровень. Ситуация неясна, параметры угрозы не определены.</div>
+              </div>
+              <div class="lvl-footer">
+                <span class="lvl-count" id="count-boing">СУЩНОСТЕЙ: 0</span>
+                <span class="lvl-arrow">ОТКРЫТЬ →</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- СУЩНОСТИ: СТРАНИЦА УРОВНЯ -->
+        <div id="view-entity-level" class="view-page">
+          <button class="back-btn" onclick="switchView('entities')">← Назад к уровням</button>
+          <div class="secret-section-header">
+            <div class="secret-section-title" id="entity-level-title">УРОВЕНЬ</div>
+            <button class="add-btn" onclick="openModal('entities')">+ Добавить сущность</button>
+          </div>
+          <p id="entity-level-desc" style="color:var(--s-muted); font-size:14px; margin-bottom:22px;"></p>
+          <div class="grid" id="list-entities"></div>
+        </div>
+
+        <!-- СТАНЦИИ (СПИСОК) -->
+        <div id="view-stations" class="view-page">
+          <div class="secret-section-header">
+            <div class="secret-section-title">СТАНЦИИ И ДИСЛОКАЦИЯ ГРУПП</div>
+            <button class="add-btn" onclick="openModal('stations')">+ Добавить станцию</button>
+          </div>
+          <div class="grid" id="list-stations"></div>
+        </div>
+
+        <!-- ДЕТАЛЬНАЯ СТРАНИЦА СТАНЦИИ -->
+        <div id="view-station-detail" class="view-page">
+          <button class="back-btn" onclick="switchView('stations')">← Назад к списку станций</button>
+          <div id="station-detail-content"></div>
+        </div>
+
+        <!-- ДЕТАЛЬНАЯ СТРАНИЦА ГРУППЫ -->
+        <div id="view-group-detail" class="view-page">
+          <button class="back-btn" onclick="backToStationDetail()">← Назад к станции</button>
+          <div id="group-detail-content"></div>
+        </div>
+
+        <!-- АРХИВ: ГЛАВНАЯ (7 КАТЕГОРИЙ) -->
+        <div id="view-archive" class="view-page">
+          <div class="secret-section-header">
+            <div class="secret-section-title">ЗАКРЫТЫЙ АРХИВ И ПРОТОКОЛЫ</div>
+          </div>
+          <p style="color:var(--s-muted); font-size:14px; margin-bottom:22px;">
+            Выберите категорию документов, чтобы открыть список записей.
+          </p>
+
+          <div class="threat-cards-grid">
+            <div class="archive-cat-card cat-otch" onclick="openArchiveCategory('ОТЧ')">
+              <div>
+                <div class="cat-code">ОТЧ</div>
+                <h3>Оперативные отчёты</h3>
+                <div class="cat-desc">Итоговые сводки по ликвидации открытых гнёзд, рейдам ГЗ, ЭГЗ и СГУ.</div>
+              </div>
+              <div class="lvl-footer">
+                <span class="lvl-count" id="count-arch-ОТЧ">ДОКУМЕНТОВ: 0</span>
+                <span class="lvl-arrow">ОТКРЫТЬ →</span>
+              </div>
+            </div>
+
+            <div class="archive-cat-card cat-ols" onclick="openArchiveCategory('ОЛС')">
+              <div>
+                <div class="cat-code">ОЛС</div>
+                <h3>Протоколы скрытности</h3>
+                <div class="cat-desc">Памятки и регламенты ОЛС по работе со СМИ, свидетелями и утечками.</div>
+              </div>
+              <div class="lvl-footer">
+                <span class="lvl-count" id="count-arch-ОЛС">ДОКУМЕНТОВ: 0</span>
+                <span class="lvl-arrow">ОТКРЫТЬ →</span>
+              </div>
+            </div>
+
+            <div class="archive-cat-card cat-tr" onclick="openArchiveCategory('ТР')">
+              <div>
+                <div class="cat-code">ТР</div>
+                <h3>Технические регламенты</h3>
+                <div class="cat-desc">Инструкции по эксплуатации чаш, лифтов, узлов связи и подземных комплексов.</div>
+              </div>
+              <div class="lvl-footer">
+                <span class="lvl-count" id="count-arch-ТР">ДОКУМЕНТОВ: 0</span>
+                <span class="lvl-arrow">ОТКРЫТЬ →</span>
+              </div>
+            </div>
+
+            <div class="archive-cat-card cat-dv" onclick="openArchiveCategory('ДВ')">
+              <div>
+                <div class="cat-code">ДВ</div>
+                <h3>Директивы ВСЕОТЦОВ</h3>
+                <div class="cat-desc">Высшие приказы корпорации, законы симбиоза и режимы готовности.</div>
+              </div>
+              <div class="lvl-footer">
+                <span class="lvl-count" id="count-arch-ДВ">ДОКУМЕНТОВ: 0</span>
+                <span class="lvl-arrow">ОТКРЫТЬ →</span>
+              </div>
+            </div>
+
+            <div class="archive-cat-card cat-ns" onclick="openArchiveCategory('НС')">
+              <div>
+                <div class="cat-code">НС</div>
+                <h3>Научные сводки ЛСУ</h3>
+                <div class="cat-desc">Изучение природы сущностей, энергии гнёзд и модернизация бойцов.</div>
+              </div>
+              <div class="lvl-footer">
+                <span class="lvl-count" id="count-arch-НС">ДОКУМЕНТОВ: 0</span>
+                <span class="lvl-arrow">ОТКРЫТЬ →</span>
+              </div>
+            </div>
+
+            <div class="archive-cat-card cat-bng" onclick="openArchiveCategory('БНГ')">
+              <div>
+                <div class="cat-code">БНГ</div>
+                <h3>Индекс «БОИНГ»</h3>
+                <div class="cat-desc">Необъяснимые случаи, пропавшие группы и неклассифицированные аномалии.</div>
+              </div>
+              <div class="lvl-footer">
+                <span class="lvl-count" id="count-arch-БНГ">ДОКУМЕНТОВ: 0</span>
+                <span class="lvl-arrow">ОТКРЫТЬ →</span>
+              </div>
+            </div>
+
+            <div class="archive-cat-card cat-sz" onclick="openArchiveCategory('СЗ')">
+              <div>
+                <div class="cat-code">СЗ</div>
+                <h3>Служебные записки</h3>
+                <div class="cat-desc">Кадровые дела, допуски, переводы, взыскания и внутренние распоряжения.</div>
+              </div>
+              <div class="lvl-footer">
+                <span class="lvl-count" id="count-arch-СЗ">ДОКУМЕНТОВ: 0</span>
+                <span class="lvl-arrow">ОТКРЫТЬ →</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- АРХИВ: СТРАНИЦА КАТЕГОРИИ -->
+        <div id="view-archive-category" class="view-page">
+          <button class="back-btn" onclick="switchView('archive')">← Назад к категориям архива</button>
+          <div class="secret-section-header">
+            <div class="secret-section-title" id="archive-cat-title">КАТЕГОРИЯ</div>
+            <button class="add-btn" onclick="openModal('archiveDocs')">+ Добавить документ</button>
+          </div>
+          <p id="archive-cat-desc" style="color:var(--s-muted); font-size:14px; margin-bottom:22px;"></p>
+          <div class="grid" id="list-archive-docs"></div>
+        </div>
+
+        <!-- АРХИВ: СТРАНИЦА ДОКУМЕНТА (ЧТЕНИЕ) -->
+        <div id="view-archive-doc" class="view-page">
+          <button class="back-btn" onclick="backToArchiveCategory()">← Назад к списку документов</button>
+          <div id="archive-doc-content"></div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- МОДАЛЬНОЕ ОКНО РЕДАКТОРА -->
+  <div id="editor-modal" class="modal-overlay hidden">
+    <div class="modal-box">
+      <h3 id="modal-title">РЕДАКТИРОВАНИЕ</h3>
+
+      <!-- Общие поля: Заголовок -->
+      <div class="form-group">
+        <label>Заголовок / Название</label>
+        <input type="text" id="f-title" placeholder="Например: Объект «Тень» / Отчёт по сектору 3">
+      </div>
+
+      <!-- Поля для Сущностей / Станций / Групп / Участников -->
+      <div class="form-group std-meta-group">
+        <label id="lbl-meta1">Строка 1 (источник / роль / дата)</label>
+        <input type="text" id="f-meta1" placeholder="Например: Источник: Открытое гнездо">
+      </div>
+
+      <div class="form-group std-meta-group">
+        <label id="lbl-meta2">Строка 2 (локация / статус / допуск)</label>
+        <input type="text" id="f-meta2" placeholder="Например: Локация: Сектор 4">
+      </div>
+
+      <!-- Специальные поля для Архивных документов -->
+      <div id="archive-fields" class="hidden">
+        <div class="form-group">
+          <label>Категория документа</label>
+          <select id="f-arch-cat">
+            <option value="ОТЧ">ОТЧ — Оперативные отчёты</option>
+            <option value="ОЛС">ОЛС — Протоколы скрытности</option>
+            <option value="ТР">ТР — Технические регламенты</option>
+            <option value="ДВ">ДВ — Директивы ВСЕОТЦОВ</option>
+            <option value="НС">НС — Научные сводки ЛСУ</option>
+            <option value="БНГ">БНГ — Индекс «БОИНГ»</option>
+            <option value="СЗ">СЗ — Служебные записки</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Номер документа</label>
+          <input type="text" id="f-arch-num" placeholder="Например: ОТЧ-014 / ОЛС-03">
+        </div>
+
+        <div class="form-group">
+          <label>Дата документа</label>
+          <input type="text" id="f-arch-date" placeholder="Например: 14.12.2026">
+        </div>
+
+        <div class="form-group">
+          <label>Гриф / Пометка</label>
+          <input type="text" id="f-arch-stamp" placeholder="Например: СОВЕРШЕННО СЕКРЕТНО / ДЛЯ СЛУЖЕБНОГО ПОЛЬЗОВАНИЯ">
+        </div>
+
+        <div class="form-group">
+          <label>Краткое описание (для карточки в списке)</label>
+          <textarea id="f-arch-short" placeholder="Одна-две строки сути документа..."></textarea>
+        </div>
+
+        <div class="form-group">
+          <label>Отдел / Автор / Подпись</label>
+          <input type="text" id="f-arch-author" placeholder="Например: Служба ОЛС / ЛСУ / СГУ">
+        </div>
+      </div>
+
+      <!-- Поле основного текста / описания -->
+      <div class="form-group">
+        <label id="lbl-desc">Описание / Полный текст документа</label>
+        <textarea id="f-desc" placeholder="Текст описания или полный текст приказа..."></textarea>
+      </div>
+
+      <!-- Уровень угрозы для сущностей -->
+      <div class="form-group" id="threat-group">
+        <label>Уровень угрозы (для сущностей)</label>
+        <select id="f-threat" onchange="syncThreatToBadge()">
+          <option value="">— Не выбран —</option>
+          <option value="СПЕКТР">СПЕКТР (слабый)</option>
+          <option value="АМЕТИСТ">АМЕТИСТ (средний)</option>
+          <option value="ВАСИЛИСК">ВАСИЛИСК (тяжёлый)</option>
+          <option value="БОИНГ">БОИНГ (неизвестный)</option>
+        </select>
+      </div>
+
+      <!-- Статус / бейдж (для всех кроме сущностей) -->
+      <div class="form-group" id="badge-text-group">
+        <label>Текст статуса / бейджа</label>
+        <input type="text" id="f-badge" placeholder="Например: АКТИВЕН / В СИЛЕ / ЗАКРЫТО">
+      </div>
+
+      <div class="form-group" id="badge-color-group">
+        <label>Цвет статуса</label>
+        <select id="f-badge-color">
+          <option value="">Спокойный бирюзовый</option>
+          <option value="danger">Ядовито-красный (опасность / ВАСИЛИСК / БОИНГ)</option>
+          <option value="cyan">Бирюзовый (инфо / СПЕКТР)</option>
+          <option value="purple">Фиолетовый (АМЕТИСТ / наука)</option>
+          <option value="gold">Золотой (директивы / БОИНГ)</option>
+        </select>
+      </div>
+
+      <!-- Картинка -->
+      <div class="form-group">
+        <label>Картинка / Схема (необязательно)</label>
+        <input type="file" id="f-image" accept="image/*" onchange="previewImage(event)">
+        <img id="img-preview" class="img-preview hidden" alt="Превью">
+        <input type="hidden" id="f-image-data">
+        <button type="button" class="admin-mini-btn del" style="margin-top:6px;" onclick="clearImage()">Убрать картинку</button>
+      </div>
+
+      <div class="modal-actions">
+        <button onclick="closeModal()">Отмена</button>
+        <button class="save" onclick="saveCard()">Сохранить</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Встроенные стартовые данные (с 7 шаблонами архива) -->
+  <script id="site-data" type="application/json">
+  {
+    "entities": [
+      {
+        "id": "ent-1",
+        "title": "Объект «Тень»",
+        "meta1": "Источник: Открытое гнездо.",
+        "meta2": "Локация: Сектор 1.",
+        "desc": "Поведение, слабые места и способ ликвидации уточняются.",
+        "badge": "СПЕКТР",
+        "badgeColor": "cyan",
+        "image": ""
+      },
+      {
+        "id": "ent-2",
+        "title": "Объект «Глухой шум»",
+        "meta1": "Источник: Аномальный всплеск.",
+        "meta2": "Локация: Сектор 3.",
+        "desc": "Краткое описание и итог операции.",
+        "badge": "АМЕТИСТ",
+        "badgeColor": "purple",
+        "image": ""
+      },
+      {
+        "id": "ent-3",
+        "title": "Объект «Разлом»",
+        "meta1": "Источник: Открытое гнездо.",
+        "meta2": "Локация: Горный массив.",
+        "desc": "Тяжёлая угроза. Ликвидация силами ЭГЗ или СГУ.",
+        "badge": "ВАСИЛИСК",
+        "badgeColor": "danger",
+        "image": ""
+      },
+      {
+        "id": "ent-4",
+        "title": "Объект «Эхо-0»",
+        "meta1": "Источник: Неизвестен.",
+        "meta2": "Локация: Слепая зона.",
+        "desc": "Параметры не определены. Требуется разведка.",
+        "badge": "БОИНГ",
+        "badgeColor": "gold",
+        "image": ""
+      }
+    ],
+    "stations": [
+      {
+        "id": "st-1",
+        "title": "Станция №1 — Оплот",
+        "meta1": "Чаша: 40x40. Подъём: исправен.",
+        "meta2": "Комплекс: 4 уровня, ангары, лаборатории.",
+        "desc": "Главный узел сети. Обеспечивает ретрансляцию сигналов и координацию ближайших секторов.",
+        "badge": "СВЯЗЬ ЕСТЬ",
+        "badgeColor": "cyan",
+        "image": "",
+        "task": "Основная задача: связь, локация гнёзд, оперативная готовность групп быстрого реагирования.",
+        "groups": [
+          {
+            "id": "grp-1",
+            "title": "Группа зачистки (ГЗ)",
+            "meta1": "Уровни: СПЕКТР, по ситуации — АМЕТИСТ.",
+            "meta2": "Статус: основной боевой состав.",
+            "desc": "Оперативные отделения быстрого реагирования. Выезжают на открытые гнёзда и уничтожают сущностей.",
+            "badge": "АКТИВЕН",
+            "badgeColor": "cyan",
+            "members": [
+              {
+                "id": "mem-1",
+                "title": "Командир ГЗ — позывной «Вектор»",
+                "meta1": "Роль: командир отделения.",
+                "meta2": "Допуск: III.",
+                "desc": "Общая характеристика: опытный оперативник, специализация — штурм и зачистка.",
+                "badge": "В СТРОЮ",
+                "badgeColor": ""
+              },
+              {
+                "id": "mem-2",
+                "title": "Оперативник — позывной «Кремень»",
+                "meta1": "Роль: тяжёлая поддержка.",
+                "meta2": "Допуск: II.",
+                "desc": "Общая характеристика: силовая поддержка, работа с тяжёлым вооружением.",
+                "badge": "В СТРОЮ",
+                "badgeColor": ""
+              }
+            ]
+          },
+          {
+            "id": "grp-2",
+            "title": "Элитная группа зачистки (ЭГЗ)",
+            "meta1": "Уровни: АМЕТИСТ, по ситуации — ВАСИЛИСК.",
+            "meta2": "Статус: усиленный состав.",
+            "desc": "Подключаются, когда обычные ГЗ не справляются или требуется тяжёлая огневая мощь.",
+            "badge": "АКТИВЕН",
+            "badgeColor": "",
+            "members": [
+              {
+                "id": "mem-3",
+                "title": "Командир ЭГЗ — позывной «Гранит»",
+                "meta1": "Роль: командир элитного отряда.",
+                "meta2": "Допуск: IV.",
+                "desc": "Общая характеристика: высокая боевая подготовка, допуск к операциям уровня ВАСИЛИСК.",
+                "badge": "В СТРОЮ",
+                "badgeColor": "cyan"
+              }
+            ]
+          },
+          {
+            "id": "grp-3",
+            "title": "Группа отлова (ГО)",
+            "meta1": "Роль: отлов и доставка особых сущностей.",
+            "meta2": "Статус: спецподразделение.",
+            "desc": "Занимается отловом сущностей для симбиоза или исследований.",
+            "badge": "В ШТАТЕ",
+            "badgeColor": "cyan",
+            "members": []
+          },
+          {
+            "id": "grp-4",
+            "title": "ОЛС — Обязательный Личный Состав",
+            "meta1": "Роль: персонал прикрытия (астрономы и техспециалисты).",
+            "meta2": "Статус: центры связи и передачи информации.",
+            "desc": "Обеспечивает работу сети станций и каналов связи под видом гражданских научных сотрудников.",
+            "badge": "АКТИВЕН",
+            "badgeColor": "",
+            "members": [
+              {
+                "id": "mem-4",
+                "title": "Старший смены ОЛС — «Сфера»",
+                "meta1": "Роль: контроль каналов связи.",
+                "meta2": "Допуск: II.",
+                "desc": "Общая характеристика: оператор узла связи, отвечает за передачу телеметрии.",
+                "badge": "НА СМЕНЕ",
+                "badgeColor": ""
+              }
+            ]
+          },
+          {
+            "id": "grp-5",
+            "title": "ЛСУ — Личный Состав Учёных",
+            "meta1": "Роль: научный биом.",
+            "meta2": "Статус: изучение и модернизация.",
+            "desc": "Занимается изучением сущностей, модернизацией бойцов и снаряжения, а также прочими научными работами.",
+            "badge": "В ШТАТЕ",
+            "badgeColor": "cyan",
+            "members": []
+          },
+          {
+            "id": "grp-6",
+            "title": "ИГ — Исследовательская группа",
+            "meta1": "Роль: разведка и глобальный контроль.",
+            "meta2": "Статус: предотвращение инцидентов.",
+            "desc": "Осуществляет разведку и контроль в мире для предотвращения казусных ситуаций.",
+            "badge": "АКТИВЕН",
+            "badgeColor": "",
+            "members": []
+          },
+          {
+            "id": "grp-7",
+            "title": "СГУ — Специальная группа уничтожения",
+            "meta1": "Уровни: ВАСИЛИСК, редко — БОИНГ.",
+            "meta2": "Статус: элита корпорации.",
+            "desc": "Особый отряд для ликвидации тяжелейших и неизвестных угроз.",
+            "badge": "АКТИВЕН",
+            "badgeColor": "danger",
+            "members": []
+          }
+        ]
+      }
+    ],
+    "archiveDocs": [
+      {
+        "id": "doc-otch-1",
+        "category": "ОТЧ",
+        "title": "Шаблон: Оперативный отчёт по ликвидации гнезда",
+        "docNum": "ОТЧ-001",
+        "date": "__.__.____",
+        "stamp": "СОВЕРШЕННО СЕКРЕТНО",
+        "shortDesc": "Итоговая сводка: кто выезжал, что нашли, чем закончилось.",
+        "fullText": "Номер и дата: ОТЧ-__ от __.__.____\nГриф: Совершенно секретно / Служебное\nКто проводил: ГЗ / ЭГЗ / ГО / СГУ\nСтанция / сектор: №__ / Сектор __\nУровень угрозы: СПЕКТР / АМЕТИСТ / ВАСИЛИСК / БОИНГ\nСущность: [Имя или кодовое обозначение]\n\nХод операции:\n[Кратко: обнаружение, прибытие, бой или отлов, потери]\n\nИтог: Ликвидировано / Взято под контроль / Ушло в слепую зону\nЛегенда для гражданских: [Авария / Выброс / Учения / Утечка газа]",
+        "author": "Оперативный отдел",
+        "badge": "ЗАКРЫТО",
+        "badgeColor": "cyan",
+        "image": ""
+      },
+      {
+        "id": "doc-ols-1",
+        "category": "ОЛС",
+        "title": "Шаблон: Протокол информационного прикрытия",
+        "docNum": "ОЛС-001",
+        "date": "__.__.____",
+        "stamp": "ДЛЯ СЛУЖЕБНОГО ПОЛЬЗОВАНИЯ",
+        "shortDesc": "Порядок действий при утечке или массовом наблюдении.",
+        "fullText": "Номер и дата: Протокол ОЛС №__ от __.__.____\nТип ситуации: Массовое наблюдение / Одиночный свидетель / Утечка в сеть\nРегион / станция: [Где произошло]\n\nДействия ОЛС:\n[Подкуп СМИ, изъятие записей, запуск легенды, изоляция]\n\nЛегенда прикрытия: [Официальная версия для людей]\nОграничения: [Запрет на применение силы / Допустимая мера]\nОтветственный: Служба ОЛС",
+        "author": "Служба ОЛС",
+        "badge": "В СИЛЕ",
+        "badgeColor": "cyan",
+        "image": ""
+      },
+      {
+        "id": "doc-tr-1",
+        "category": "ТР",
+        "title": "Шаблон: Регламент подъёма чаши-отражателя",
+        "docNum": "ТР-001",
+        "date": "__.__.____",
+        "stamp": "ИНСТРУКЦИЯ",
+        "shortDesc": "Пошаговый порядок подъёма чаши и открытия въезда в базу.",
+        "fullText": "Номер и дата: Регламент ТР-__ от __.__.____\nОбъект: Станция №__ / Чаша / Узел связи\nНазначение: Подъём чаши / Калибровка / Аварийная связь\n\nПорядок действий:\n1. Проверить отсутствие воздушных судов и посторонних.\n2. Подтвердить готовность групп и техники.\n3. Запустить подъём на столбах.\n4. После проезда — опустить чашу до исходного положения.\n\nЗапрещено: Оставлять чашу поднятой без наблюдения; проводить подъём в ясную погоду при спутниковом контроле.\nОтветственный: ОЛС / Технический блок",
+        "author": "Технический блок",
+        "badge": "В СИЛЕ",
+        "badgeColor": "",
+        "image": ""
+      },
+      {
+        "id": "doc-dv-1",
+        "category": "ДВ",
+        "title": "Шаблон: Директива ВСЕОТЦОВ о статусе дружественных сущностей",
+        "docNum": "ДВ-001",
+        "date": "__.__.____",
+        "stamp": "ДИРЕКТИВА",
+        "shortDesc": "Высшее распоряжение о порядке взаимодействия с дружественными сущностями.",
+        "fullText": "Номер и дата: Директива ВСЕОТЦОВ №__ от __.__.____\nСтатус: В силе / Отозвана / Особый режим\n\nСуть приказа:\n[Кратко, одной фразой]\n\nТекст директивы:\n[Официальное распоряжение по корпорации: порядок симбиоза, запреты, допуски]\n\nКому исполнять: Все станции / ЭГЗ / СГУ / ОЛС\nМера за неисполнение: [Строгое взыскание / Снятие допуска / Изоляция]",
+        "author": "Канцелярия ВСЕОТЦОВ",
+        "badge": "ОСОБЫЙ РЕЖИМ",
+        "badgeColor": "gold",
+        "image": ""
+      },
+      {
+        "id": "doc-ns-1",
+        "category": "НС",
+        "title": "Шаблон: Научная сводка ЛСУ по классификации сущности",
+        "docNum": "НС-001",
+        "date": "__.__.____",
+        "stamp": "НАУЧНАЯ СВОДКА",
+        "shortDesc": "Наблюдения, замеры и рекомендации по ликвидации или отлову.",
+        "fullText": "Номер и дата: Сводка ЛСУ №__ от __.__.____\nТема: Классификация сущности / Энергетический всплеск / Модернизация\nОбъект изучения: [Кодовое имя сущности или гнезда]\n\nНаблюдения:\n[Что зафиксировано: волны, тепло, поведение]\n\nВыводы и рекомендации:\n[Как убивать / как ловить / как защищаться]\n\nСтатус разработки: В работе / Внедрено / Отклонено",
+        "author": "ЛСУ",
+        "badge": "В РАБОТЕ",
+        "badgeColor": "purple",
+        "image": ""
+      },
+      {
+        "id": "doc-bng-1",
+        "category": "БНГ",
+        "title": "Шаблон: Дело БОИНГ-001 — потеря связи со станцией",
+        "docNum": "БНГ-001",
+        "date": "__.__.____",
+        "stamp": "БОИНГ",
+        "shortDesc": "Необъяснимый случай: параметры угрозы не установлены.",
+        "fullText": "Номер и дата: Дело БОИНГ-__ от __.__.____\nМесто: [Слепая зона / Станция / Сектор]\n\nСуть инцидента:\n[Что случилось, кого потеряли, что странного нашли]\n\nИзвестные параметры: Не установлены / Частично установлены\nПринятые меры: [Оцепление, отзыв групп, запрос СГУ]\nСтатус: Открыто / Приостановлено / Утрачено",
+        "author": "Штаб СГУ",
+        "badge": "ОТКРЫТО",
+        "badgeColor": "danger",
+        "image": ""
+      },
+      {
+        "id": "doc-sz-1",
+        "category": "СЗ",
+        "title": "Шаблон: Служебная записка о присвоении допуска IV",
+        "docNum": "СЗ-001",
+        "date": "__.__.____",
+        "stamp": "ВНУТРЕННЯЯ ЗАПИСКА",
+        "shortDesc": "Кадровое распоряжение по сотруднику или группе.",
+        "fullText": "Дата: __.__.____\nОт кого / Кому: [Позывной / Отдел]\nТема: Присвоение допуска / Перевод / Взыскание / Награда\n\nТекст записки:\n[Краткое содержание]\n\nРезолюция: Утверждено / Отклонено / На рассмотрении",
+        "author": "Кадровый отдел",
+        "badge": "УТВЕРЖДЕНО",
+        "badgeColor": "cyan",
+        "image": ""
+      }
+    ]
+  }
+  </script>
+
+  <script>
+    const STORAGE_KEY = 'polog_site_data_v8';
+    const publicLayer = document.getElementById('public-layer');
+    const secretLayer = document.getElementById('secret-layer');
+    const limeGate = document.getElementById('lime-gate-overlay');
+    const gateError = document.getElementById('gate-error');
+    const accessInput = document.getElementById('access-code');
+
+    let siteData = {};
+    let currentSection = null;
+    let currentIndex = null;
+    let activeStationId = null;
+    let activeGroupId = null;
+    let activeThreatLevel = null;
+    let activeArchiveCategory = null;
+    let activeDocId = null;
+
+    const THREAT_LEVELS = ['СПЕКТР', 'АМЕТИСТ', 'ВАСИЛИСК', 'БОИНГ'];
+
+    const ARCHIVE_CATS = {
+      'ОТЧ': { title: 'Оперативные отчёты', desc: 'Итоговые сводки по ликвидации открытых гнёзд, рейдам ГЗ, ЭГЗ и СГУ.' },
+      'ОЛС': { title: 'Протоколы скрытности ОЛС', desc: 'Памятки и регламенты ОЛС по работе со СМИ, свидетелями и утечками.' },
+      'ТР':  { title: 'Технические регламенты станций', desc: 'Инструкции по эксплуатации чаш, лифтов, узлов связи и подземных комплексов.' },
+      'ДВ':  { title: 'Директивы ВСЕОТЦОВ', desc: 'Высшие приказы корпорации, законы симбиоза и режимы готовности.' },
+      'НС':  { title: 'Научные сводки ЛСУ', desc: 'Изучение природы сущностей, энергии гнёзд и модернизация бойцов.' },
+      'БНГ': { title: 'Индекс «БОИНГ»', desc: 'Необъяснимые случаи, пропавшие группы и неклассифицированные аномалии.' },
+      'СЗ':  { title: 'Служебные записки', desc: 'Кадровые дела, допуски, переводы, взыскания и внутренние распоряжения.' }
+    };
+
+    function uid(prefix) {
+      return prefix + '-' + Date.now() + '-' + Math.floor(Math.random() * 1000);
+    }
+
+    function loadData() {
+      const saved = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('polog_site_data_v7');
+      if (saved) {
+        try {
+          siteData = JSON.parse(saved);
+        } catch (e) {
+          siteData = JSON.parse(document.getElementById('site-data').textContent);
+        }
+      } else {
+        siteData = JSON.parse(document.getElementById('site-data').textContent);
+      }
+      if (!siteData.entities) siteData.entities = [];
+      if (!siteData.stations) siteData.stations = [];
+      if (!siteData.archiveDocs) {
+        // если в старых данных был archive, переносим/очищаем
+        siteData.archiveDocs = [];
+      }
+
+      siteData.stations.forEach(st => {
+        if (!st.id) st.id = uid('st');
+        if (!st.groups) st.groups = [];
+        st.groups.forEach(gr => {
+          if (!gr.id) gr.id = uid('grp');
+          if (!gr.members) gr.members = [];
+          gr.members.forEach(m => {
+            if (!m.id) m.id = uid('mem');
+          });
+        });
+      });
+
+      renderAll();
+    }
+
+    function saveData() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(siteData));
+    }
+
+    function renderAll() {
+      renderEntitiesLevelsCounts();
+      if (activeThreatLevel) renderEntitiesList(activeThreatLevel);
+      renderStationsList();
+      renderArchiveCounts();
+      if (activeArchiveCategory) renderArchiveCategoryList(activeArchiveCategory);
+      updateCounts();
+    }
+
+    function updateCounts() {
+      document.getElementById('count-entities').textContent = 'ЗАПИСЕЙ: ' + (siteData.entities || []).length;
+      document.getElementById('count-stations').textContent = 'СТАНЦИЙ: ' + (siteData.stations || []).length;
+      document.getElementById('count-archive').textContent = 'ДОКУМЕНТОВ: ' + (siteData.archiveDocs || []).length;
+
+      THREAT_LEVELS.forEach(lvl => {
+        const count = (siteData.entities || []).filter(e => e.badge === lvl).length;
+        const el = document.getElementById('count-' + threatKey(lvl));
+        if (el) el.textContent = 'СУЩНОСТЕЙ: ' + count;
+      });
+    }
+
+    function renderEntitiesLevelsCounts() {
+      updateCounts();
+    }
+
+    function renderArchiveCounts() {
+      Object.keys(ARCHIVE_CATS).forEach(code => {
+        const count = (siteData.archiveDocs || []).filter(d => d.category === code).length;
+        const el = document.getElementById('count-arch-' + code);
+        if (el) el.textContent = 'ДОКУМЕНТОВ: ' + count;
+      });
+    }
+
+    function threatKey(lvl) {
+      if (lvl === 'СПЕКТР') return 'spektr';
+      if (lvl === 'АМЕТИСТ') return 'ametist';
+      if (lvl === 'ВАСИЛИСК') return 'vasilisk';
+      if (lvl === 'БОИНГ') return 'boing';
+      return '';
+    }
+
+    function threatDescription(lvl) {
+      if (lvl === 'СПЕКТР') return 'Слабый уровень угрозы. Локальные проявления, стандартная зачистка силами ГЗ.';
+      if (lvl === 'АМЕТИСТ') return 'Средний уровень угрозы. Требует усиленной подготовки и тактики, подключаются ЭГЗ.';
+      if (lvl === 'ВАСИЛИСК') return 'Тяжёлый уровень угрозы. Высокая опасность, привлекаются элитные силы и СГУ.';
+      if (lvl === 'БОИНГ') return 'Неизвестный уровень. Ситуация неясна, параметры угрозы не определены.';
+      return '';
+    }
+
+    function switchView(viewId) {
+      document.querySelectorAll('.view-page').forEach(el => el.classList.remove('active'));
+      const target = document.getElementById('view-' + viewId);
+      if (target) target.classList.add('active');
+
+      const topTabMap = {
+        about: 'about',
+        entities: 'entities',
+        'entity-level': 'entities',
+        stations: 'stations',
+        'station-detail': 'stations',
+        'group-detail': 'stations',
+        archive: 'archive',
+        'archive-category': 'archive',
+        'archive-doc': 'archive'
+      };
+      const activeTop = topTabMap[viewId] || 'about';
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.tab === activeTop);
+      });
+      window.scrollTo(0, 0);
+    }
+
+    function colorForThreat(threat) {
+      if (threat === 'СПЕКТР') return 'cyan';
+      if (threat === 'АМЕТИСТ') return 'purple';
+      if (threat === 'ВАСИЛИСК') return 'danger';
+      if (threat === 'БОИНГ') return 'gold';
+      return '';
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    // ===== СУЩНОСТИ =====
+    function openEntityLevel(threat) {
+      activeThreatLevel = threat;
+      document.getElementById('entity-level-title').textContent = 'УРОВЕНЬ: ' + threat;
+      document.getElementById('entity-level-desc').textContent = threatDescription(threat);
+      renderEntitiesList(threat);
+      switchView('entity-level');
+    }
+
+    function renderEntitiesList(threat) {
+      const container = document.getElementById('list-entities');
+      container.innerHTML = '';
+      const items = siteData.entities || [];
+
+      const indexed = [];
+      items.forEach((item, idx) => {
+        if (item.badge === threat) indexed.push({ item, idx });
+      });
+
+      if (indexed.length === 0) {
+        container.innerHTML = '<p style="color:#b8ccd9; font-family:monospace; font-size:14px;">В этом уровне пока нет сущностей. Нажмите «+ Добавить сущность».</p>';
+        return;
+      }
+
+      indexed.forEach(({ item, idx }) => {
+        const card = document.createElement('div');
+        card.className = 'secret-card';
+
+        let html = '';
+        if (item.image) html += `<img src="${item.image}" class="secret-card-img" alt="">`;
+        html += `<div class="secret-card-body">`;
+        html += `<h3>${escapeHtml(item.title || '')}</h3>`;
+        if (item.meta1) html += `<div class="meta">${escapeHtml(item.meta1)}</div>`;
+        if (item.meta2) html += `<div class="meta">${escapeHtml(item.meta2)}</div>`;
+        if (item.desc) html += `<p>${escapeHtml(item.desc)}</p>`;
+        if (item.badge) {
+          const cls = item.badgeColor ? ' ' + item.badgeColor : '';
+          html += `<span class="badge${cls}">${escapeHtml(item.badge)}</span>`;
+        }
+        html += `</div>`;
+        html += `<div class="card-admin-bar">
+          <button class="admin-mini-btn" onclick="openModal('entities', ${idx})">✎ Изменить</button>
+          <button class="admin-mini-btn del" onclick="deleteEntity(${idx})">✕ Удалить</button>
+        </div>`;
+
+        card.innerHTML = html;
+        container.appendChild(card);
+      });
+    }
+
+    function deleteEntity(idx) {
+      if (!confirm('Удалить эту сущность?')) return;
+      siteData.entities.splice(idx, 1);
+      saveData();
+      renderAll();
+    }
+
+    // ===== СТАНЦИИ =====
+    function renderStationsList() {
+      const container = document.getElementById('list-stations');
+      container.innerHTML = '';
+      const stations = siteData.stations || [];
+
+      if (stations.length === 0) {
+        container.innerHTML = '<p style="color:#b8ccd9; font-family:monospace; font-size:14px;">Станций пока нет. Нажмите «+ Добавить станцию».</p>';
+        return;
+      }
+
+      stations.forEach((st, idx) => {
+        const card = document.createElement('div');
+        card.className = 'secret-card clickable';
+        card.onclick = (e) => {
+          if (e.target.closest('.card-admin-bar')) return;
+          openStationDetail(st.id);
+        };
+
+        let html = '';
+        if (st.image) html += `<img src="${st.image}" class="secret-card-img" alt="">`;
+        html += `<div class="secret-card-body">`;
+        html += `<h3>${escapeHtml(st.title || '')}</h3>`;
+        if (st.meta1) html += `<div class="meta">${escapeHtml(st.meta1)}</div>`;
+        if (st.meta2) html += `<div class="meta">${escapeHtml(st.meta2)}</div>`;
+        if (st.desc) html += `<p>${escapeHtml(st.desc)}</p>`;
+        if (st.badge) {
+          const cls = st.badgeColor ? ' ' + st.badgeColor : '';
+          html += `<span class="badge${cls}">${escapeHtml(st.badge)}</span>`;
+        }
+        html += `<p style="color:var(--s-cyan-soft); font-family:monospace; font-size:13px; margin-top:14px;">Групп в составе: ${(st.groups || []).length} → Открыть станцию</p>`;
+        html += `</div>`;
+        html += `<div class="card-admin-bar">
+          <button class="admin-mini-btn" onclick="openModal('stations', ${idx})">✎ Изменить</button>
+          <button class="admin-mini-btn del" onclick="deleteStation(${idx})">✕ Удалить</button>
+        </div>`;
+
+        card.innerHTML = html;
+        container.appendChild(card);
+      });
+    }
+
+    function openStationDetail(stationId) {
+      const st = siteData.stations.find(s => s.id === stationId);
+      if (!st) return;
+      activeStationId = stationId;
+      activeGroupId = null;
+
+      const wrap = document.getElementById('station-detail-content');
+      let html = '';
+
+      if (st.image) html += `<img src="${st.image}" class="station-banner" alt="">`;
+
+      html += `<div class="station-info-box">`;
+      html += `<h2>${escapeHtml(st.title || '')}</h2>`;
+      if (st.meta1) html += `<div class="meta">${escapeHtml(st.meta1)}</div>`;
+      if (st.meta2) html += `<div class="meta">${escapeHtml(st.meta2)}</div>`;
+      if (st.desc) html += `<div class="desc">${escapeHtml(st.desc)}</div>`;
+      if (st.task) html += `<div class="task"><strong>Основная задача:</strong> ${escapeHtml(st.task)}</div>`;
+      if (st.badge) {
+        const cls = st.badgeColor ? ' ' + st.badgeColor : '';
+        html += `<div><span class="badge${cls}">${escapeHtml(st.badge)}</span></div>`;
+      }
+      html += `</div>`;
+
+      html += `<div class="secret-section-header">
+        <div class="secret-section-title">СОСТАВ ГРУПП НА СТАНЦИИ</div>
+        <button class="add-btn" onclick="openModal('groups')">+ Добавить группу</button>
+      </div>`;
+
+      const groups = st.groups || [];
+      if (groups.length === 0) {
+        html += '<p style="color:#b8ccd9; font-family:monospace; font-size:14px;">На этой станции пока нет назначенных групп.</p>';
+      } else {
+        html += '<div class="grid">';
+        groups.forEach((gr, gIdx) => {
+          let gCard = `<div class="secret-card clickable" onclick="if(!event.target.closest('.card-admin-bar')) openGroupDetail('${gr.id}')">`;
+          gCard += `<div class="secret-card-body">`;
+          gCard += `<h3>${escapeHtml(gr.title || '')}</h3>`;
+          if (gr.meta1) gCard += `<div class="meta">${escapeHtml(gr.meta1)}</div>`;
+          if (gr.meta2) gCard += `<div class="meta">${escapeHtml(gr.meta2)}</div>`;
+          if (gr.desc) gCard += `<p>${escapeHtml(gr.desc)}</p>`;
+          if (gr.badge) {
+            const cls = gr.badgeColor ? ' ' + gr.badgeColor : '';
+            gCard += `<span class="badge${cls}">${escapeHtml(gr.badge)}</span>`;
+          }
+          gCard += `<p style="color:var(--s-cyan-soft); font-family:monospace; font-size:13px; margin-top:14px;">Личный состав: ${(gr.members || []).length} → Открыть группу</p>`;
+          gCard += `</div>`;
+          gCard += `<div class="card-admin-bar">
+            <button class="admin-mini-btn" onclick="openModal('groups', ${gIdx})">✎ Изменить</button>
+            <button class="admin-mini-btn del" onclick="deleteGroup(${gIdx})">✕ Удалить</button>
+          </div>`;
+          gCard += `</div>`;
+          html += gCard;
+        });
+        html += '</div>';
+      }
+
+      wrap.innerHTML = html;
+      switchView('station-detail');
+    }
+
+    function openGroupDetail(groupId) {
+      const st = siteData.stations.find(s => s.id === activeStationId);
+      if (!st) return;
+      const gr = (st.groups || []).find(g => g.id === groupId);
+      if (!gr) return;
+      activeGroupId = groupId;
+
+      const wrap = document.getElementById('group-detail-content');
+      let html = '';
+
+      html += `<div class="station-info-box">`;
+      html += `<h2>${escapeHtml(gr.title || '')}</h2>`;
+      if (gr.meta1) html += `<div class="meta">${escapeHtml(gr.meta1)}</div>`;
+      if (gr.meta2) html += `<div class="meta">${escapeHtml(gr.meta2)}</div>`;
+      if (gr.desc) html += `<div class="desc">${escapeHtml(gr.desc)}</div>`;
+      if (gr.badge) {
+        const cls = gr.badgeColor ? ' ' + gr.badgeColor : '';
+        html += `<div><span class="badge${cls}">${escapeHtml(gr.badge)}</span></div>`;
+      }
+      html += `</div>`;
+
+      html += `<div class="secret-section-header">
+        <div class="secret-section-title">ЛИЧНЫЙ СОСТАВ ГРУППЫ</div>
+        <button class="add-btn" onclick="openModal('members')">+ Добавить члена отряда</button>
+      </div>`;
+
+      const members = gr.members || [];
+      if (members.length === 0) {
+        html += '<p style="color:#b8ccd9; font-family:monospace; font-size:14px;">Список личного состава пока пуст.</p>';
+      } else {
+        html += '<div class="grid">';
+        members.forEach((mem, mIdx) => {
+          let mCard = `<div class="secret-card">`;
+          mCard += `<div class="secret-card-body">`;
+          mCard += `<h3>${escapeHtml(mem.title || '')}</h3>`;
+          if (mem.meta1) mCard += `<div class="meta">${escapeHtml(mem.meta1)}</div>`;
+          if (mem.meta2) mCard += `<div class="meta">${escapeHtml(mem.meta2)}</div>`;
+          if (mem.desc) mCard += `<p>${escapeHtml(mem.desc)}</p>`;
+          if (mem.badge) {
+            const cls = mem.badgeColor ? ' ' + mem.badgeColor : '';
+            mCard += `<span class="badge${cls}">${escapeHtml(mem.badge)}</span>`;
+          }
+          mCard += `</div>`;
+          mCard += `<div class="card-admin-bar">
+            <button class="admin-mini-btn" onclick="openModal('members', ${mIdx})">✎ Изменить</button>
+            <button class="admin-mini-btn del" onclick="deleteMember(${mIdx})">✕ Удалить</button>
+          </div>`;
+          mCard += `</div>`;
+          html += mCard;
+        });
+        html += '</div>';
+      }
+
+      wrap.innerHTML = html;
+      switchView('group-detail');
+    }
+
+    function backToStationDetail() {
+      if (activeStationId) openStationDetail(activeStationId);
+      else switchView('stations');
+    }
+
+    // ===== АРХИВ =====
+    function openArchiveCategory(code) {
+      activeArchiveCategory = code;
+      const cat = ARCHIVE_CATS[code] || { title: code, desc: '' };
+      document.getElementById('archive-cat-title').textContent = cat.title;
+      document.getElementById('archive-cat-desc').textContent = cat.desc;
+      renderArchiveCategoryList(code);
+      switchView('archive-category');
+    }
+
+    function renderArchiveCategoryList(code) {
+      const container = document.getElementById('list-archive-docs');
+      container.innerHTML = '';
+      const docs = siteData.archiveDocs || [];
+
+      const indexed = [];
+      docs.forEach((doc, idx) => {
+        if (doc.category === code) indexed.push({ doc, idx });
+      });
+
+      if (indexed.length === 0) {
+        container.innerHTML = '<p style="color:#b8ccd9; font-family:monospace; font-size:14px;">В этой категории пока нет документов. Нажмите «+ Добавить документ».</p>';
+        return;
+      }
+
+      indexed.forEach(({ doc, idx }) => {
+        const card = document.createElement('div');
+        card.className = 'secret-card clickable';
+        card.onclick = (e) => {
+          if (e.target.closest('.card-admin-bar')) return;
+          openArchiveDoc(doc.id);
+        };
+
+        let html = '';
+        if (doc.image) html += `<img src="${doc.image}" class="secret-card-img" alt="">`;
+        html += `<div class="secret-card-body">`;
+        html += `<div class="meta">${escapeHtml(doc.docNum || '')}${doc.date ? ' · ' + escapeHtml(doc.date) : ''}</div>`;
+        html += `<h3>${escapeHtml(doc.title || '')}</h3>`;
+        if (doc.shortDesc) html += `<p>${escapeHtml(doc.shortDesc)}</p>`;
+        if (doc.badge) {
+          const cls = doc.badgeColor ? ' ' + doc.badgeColor : '';
+          html += `<span class="badge${cls}">${escapeHtml(doc.badge)}</span>`;
+        }
+        html += `<p style="color:var(--s-cyan-soft); font-family:monospace; font-size:13px; margin-top:14px;">Открыть документ →</p>`;
+        html += `</div>`;
+        html += `<div class="card-admin-bar">
+          <button class="admin-mini-btn" onclick="openModal('archiveDocs', ${idx})">✎ Изменить</button>
+          <button class="admin-mini-btn del" onclick="deleteArchiveDoc(${idx})">✕ Удалить</button>
+        </div>`;
+
+        card.innerHTML = html;
+        container.appendChild(card);
+      });
+    }
+
+    function openArchiveDoc(docId) {
+      const doc = (siteData.archiveDocs || []).find(d => d.id === docId);
+      if (!doc) return;
+      activeDocId = docId;
+
+      const wrap = document.getElementById('archive-doc-content');
+      let html = `<div class="doc-paper">`;
+
+      html += `<div class="doc-top">`;
+      html += `<div class="doc-stamp ${doc.stamp && doc.stamp.toUpperCase().includes('СЕКРЕТНО') ? '' : 'neutral'}">${escapeHtml(doc.stamp || 'ДОКУМЕНТ')}</div>`;
+      html += `<div class="doc-meta">`;
+      if (doc.docNum) html += `<div><strong>${escapeHtml(doc.docNum)}</strong></div>`;
+      if (doc.date) html += `<div>Дата: ${escapeHtml(doc.date)}</div>`;
+      html += `<div>Категория: ${escapeHtml(doc.category || '')}</div>`;
+      html += `</div>`;
+      html += `</div>`;
+
+      html += `<h1 class="doc-title">${escapeHtml(doc.title || '')}</h1>`;
+      if (doc.shortDesc) html += `<div class="doc-short">${escapeHtml(doc.shortDesc)}</div>`;
+      if (doc.image) html += `<img src="${doc.image}" class="doc-image" alt="">`;
+      html += `<div class="doc-body">${escapeHtml(doc.fullText || '')}</div>`;
+
+      html += `<div class="doc-footer">`;
+      html += `<div>Отдел / Подпись: <strong>${escapeHtml(doc.author || 'Не указан')}</strong></div>`;
+      if (doc.badge) {
+        const cls = doc.badgeColor ? ' ' + doc.badgeColor : '';
+        html += `<div><span class="badge${cls}">${escapeHtml(doc.badge)}</span></div>`;
+      }
+      html += `</div>`;
+
+      html += `</div>`;
+
+      wrap.innerHTML = html;
+      switchView('archive-doc');
+    }
+
+    function backToArchiveCategory() {
+      if (activeArchiveCategory) openArchiveCategory(activeArchiveCategory);
+      else switchView('archive');
+    }
+
+    function deleteArchiveDoc(idx) {
+      if (!confirm('Удалить этот документ?')) return;
+      siteData.archiveDocs.splice(idx, 1);
+      saveData();
+      renderAll();
+    }
+
+    // ===== ВХОД / ВЫХОД =====
+    function openLimeGate() {
+      limeGate.classList.remove('hidden');
+      gateError.textContent = '';
+      accessInput.value = '';
+      accessInput.focus();
+    }
+
+    function closeLimeGate() {
+      limeGate.classList.add('hidden');
+      gateError.textContent = '';
+      accessInput.value = '';
+    }
+
+    function checkAccess() {
+      const val = accessInput.value.trim().toUpperCase();
+      if (val === 'ПОЛОГ' || val === 'POLOG') {
+        limeGate.classList.add('hidden');
+        publicLayer.classList.add('hidden');
+        secretLayer.classList.remove('hidden');
+        switchView('about');
+        window.scrollTo(0, 0);
+      } else {
+        gateError.textContent = 'ДОСТУП ЗАПРЕЩЁН. НЕВЕРНЫЙ КОД.';
+        accessInput.value = '';
+        accessInput.focus();
+      }
+    }
+
+    function closeSecretLayer() {
+      secretLayer.classList.add('hidden');
+      publicLayer.classList.remove('hidden');
+      window.scrollTo(0, 0);
+    }
+
+    function lockTerminal() {
+      secretLayer.classList.add('hidden');
+      publicLayer.classList.remove('hidden');
+      openLimeGate();
+      window.scrollTo(0, 0);
+    }
+
+    // ===== МОДАЛКА =====
+    function openModal(section, idx = null) {
+      currentSection = section;
+      currentIndex = idx;
+      const modal = document.getElementById('editor-modal');
+      const title = document.getElementById('modal-title');
+
+      const threatGroup = document.getElementById('threat-group');
+      const badgeTextGroup = document.getElementById('badge-text-group');
+      const badgeColorGroup = document.getElementById('badge-color-group');
+      const archiveFields = document.getElementById('archive-fields');
+      const stdMetaGroups = document.querySelectorAll('.std-meta-group');
+
+      const isEntities = (section === 'entities');
+      const isArchiveDoc = (section === 'archiveDocs');
+
+      threatGroup.style.display = isEntities ? 'block' : 'none';
+      badgeTextGroup.style.display = isEntities ? 'none' : 'block';
+      badgeColorGroup.style.display = isEntities ? 'none' : 'block';
+      archiveFields.classList.toggle('hidden', !isArchiveDoc);
+
+      stdMetaGroups.forEach(el => {
+        el.style.display = isArchiveDoc ? 'none' : 'block';
+      });
+
+      document.getElementById('lbl-desc').textContent = isArchiveDoc
+        ? 'Полный текст документа'
+        : 'Описание';
+      document.getElementById('f-desc').classList.toggle('tall', isArchiveDoc);
+
+      let obj = null;
+      if (idx !== null) {
+        if (section === 'entities' || section === 'stations') {
+          obj = siteData[section][idx];
+        } else if (section === 'archiveDocs') {
+          obj = siteData.archiveDocs[idx];
+        } else if (section === 'groups') {
+          const st = siteData.stations.find(s => s.id === activeStationId);
+          if (st) obj = st.groups[idx];
+        } else if (section === 'members') {
+          const st = siteData.stations.find(s => s.id === activeStationId);
+          if (st) {
+            const gr = st.groups.find(g => g.id === activeGroupId);
+            if (gr) obj = gr.members[idx];
+          }
+        }
+      }
+
+      if (!obj) {
+        title.textContent = 'НОВАЯ ЗАПИСЬ — ' + section.toUpperCase();
+        document.getElementById('f-title').value = '';
+        document.getElementById('f-meta1').value = '';
+        document.getElementById('f-meta2').value = '';
+        document.getElementById('f-desc').value = '';
+        document.getElementById('f-badge').value = '';
+        document.getElementById('f-badge-color').value = '';
+        document.getElementById('f-threat').value = isEntities ? (activeThreatLevel || '') : '';
+
+        if (isArchiveDoc) {
+          document.getElementById('f-arch-cat').value = activeArchiveCategory || 'ОТЧ';
+          document.getElementById('f-arch-num').value = '';
+          document.getElementById('f-arch-date').value = '';
+          document.getElementById('f-arch-stamp').value = 'СОВЕРШЕННО СЕКРЕТНО';
+          document.getElementById('f-arch-short').value = '';
+          document.getElementById('f-arch-author').value = '';
+        }
+        clearImage();
+      } else {
+        title.textContent = 'РЕДАКТИРОВАНИЕ — ' + section.toUpperCase();
+        document.getElementById('f-title').value = obj.title || '';
+        document.getElementById('f-meta1').value = obj.meta1 || '';
+        document.getElementById('f-meta2').value = obj.meta2 || '';
+        document.getElementById('f-desc').value = isArchiveDoc ? (obj.fullText || '') : (obj.desc || '');
+        document.getElementById('f-badge').value = obj.badge || '';
+        document.getElementById('f-badge-color').value = obj.badgeColor || '';
+
+        if (isEntities && THREAT_LEVELS.includes(obj.badge)) {
+          document.getElementById('f-threat').value = obj.badge;
+        } else {
+          document.getElementById('f-threat').value = '';
+        }
+
+        if (isArchiveDoc) {
+          document.getElementById('f-arch-cat').value = obj.category || 'ОТЧ';
+          document.getElementById('f-arch-num').value = obj.docNum || '';
+          document.getElementById('f-arch-date').value = obj.date || '';
+          document.getElementById('f-arch-stamp').value = obj.stamp || '';
+          document.getElementById('f-arch-short').value = obj.shortDesc || '';
+          document.getElementById('f-arch-author').value = obj.author || '';
+        }
+
+        if (obj.image) {
+          document.getElementById('f-image-data').value = obj.image;
+          const prev = document.getElementById('img-preview');
+          prev.src = obj.image;
+          prev.classList.remove('hidden');
+        } else {
+          clearImage();
+        }
+      }
+      modal.classList.remove('hidden');
+    }
+
+    function syncThreatToBadge() {
+      const threat = document.getElementById('f-threat').value;
+      if (!threat) return;
+      document.getElementById('f-badge').value = threat;
+      document.getElementById('f-badge-color').value = colorForThreat(threat);
+    }
+
+    function closeModal() {
+      document.getElementById('editor-modal').classList.add('hidden');
+    }
+
+    function previewImage(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const img = new Image();
+        img.onload = function() {
+          const canvas = document.createElement('canvas');
+          const maxW = 900;
+          let w = img.width;
+          let h = img.height;
+          if (w > maxW) {
+            h = Math.round(h * maxW / w);
+            w = maxW;
+          }
+          canvas.width = w;
+          canvas.height = h;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, w, h);
+          const dataUrl = canvas.toDataURL('image/jpeg', 0.82);
+          document.getElementById('f-image-data').value = dataUrl;
+          const prev = document.getElementById('img-preview');
+          prev.src = dataUrl;
+          prev.classList.remove('hidden');
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function clearImage() {
+      document.getElementById('f-image-data').value = '';
+      document.getElementById('f-image').value = '';
+      const prev = document.getElementById('img-preview');
+      prev.src = '';
+      prev.classList.add('hidden');
+    }
+
+    function saveCard() {
+      const isArchiveDoc = (currentSection === 'archiveDocs');
+
+      const baseItem = {
+        title: document.getElementById('f-title').value.trim(),
+        meta1: document.getElementById('f-meta1').value.trim(),
+        meta2: document.getElementById('f-meta2').value.trim(),
+        desc: isArchiveDoc ? '' : document.getElementById('f-desc').value.trim(),
+        badge: document.getElementById('f-badge').value.trim(),
+        badgeColor: document.getElementById('f-badge-color').value,
+        image: document.getElementById('f-image-data').value || ''
+      };
+
+      let item = baseItem;
+
+      if (currentSection === 'entities') {
+        const selectedThreat = document.getElementById('f-threat').value;
+        if (!selectedThreat) {
+          alert('Выберите уровень угрозы для сущности.');
+          return;
+        }
+        item.badge = selectedThreat;
+        item.badgeColor = colorForThreat(selectedThreat);
+      }
+
+      if (isArchiveDoc) {
+        item = {
+          id: (currentIndex !== null ? siteData.archiveDocs[currentIndex].id : uid('doc')),
+          category: document.getElementById('f-arch-cat').value,
+          title: document.getElementById('f-title').value.trim(),
+          docNum: document.getElementById('f-arch-num').value.trim(),
+          date: document.getElementById('f-arch-date').value.trim(),
+          stamp: document.getElementById('f-arch-stamp').value.trim(),
+          shortDesc: document.getElementById('f-arch-short').value.trim(),
+          fullText: document.getElementById('f-desc').value.trim(),
+          author: document.getElementById('f-arch-author').value.trim(),
+          badge: document.getElementById('f-badge').value.trim(),
+          badgeColor: document.getElementById('f-badge-color').value,
+          image: document.getElementById('f-image-data').value || ''
+        };
+      }
+
+      if (!item.title) {
+        alert('Укажите хотя бы заголовок или название.');
+        return;
+      }
+
+      if (currentSection === 'entities') {
+        if (currentIndex === null) {
+          item.id = uid('ent');
+          siteData.entities.push(item);
+        } else {
+          item.id = siteData.entities[currentIndex].id || uid('ent');
+          siteData.entities[currentIndex] = item;
+        }
+      } else if (currentSection === 'archiveDocs') {
+        if (currentIndex === null) {
+          siteData.archiveDocs.push(item);
+        } else {
+          siteData.archiveDocs[currentIndex] = item;
+        }
+        activeArchiveCategory = item.category;
+      } else if (currentSection === 'stations') {
+        if (currentIndex === null) {
+          item.id = uid('st');
+          item.groups = [];
+          item.task = '';
+          siteData.stations.push(item);
+        } else {
+          const old = siteData.stations[currentIndex];
+          item.id = old.id;
+          item.groups = old.groups || [];
+          item.task = old.task || '';
+          siteData.stations[currentIndex] = item;
+        }
+      } else if (currentSection === 'groups') {
+        const st = siteData.stations.find(s => s.id === activeStationId);
+        if (!st) return;
+        if (currentIndex === null) {
+          item.id = uid('grp');
+          item.members = [];
+          st.groups.push(item);
+        } else {
+          const old = st.groups[currentIndex];
+          item.id = old.id;
+          item.members = old.members || [];
+          st.groups[currentIndex] = item;
+        }
+      } else if (currentSection === 'members') {
+        const st = siteData.stations.find(s => s.id === activeStationId);
+        if (!st) return;
+        const gr = st.groups.find(g => g.id === activeGroupId);
+        if (!gr) return;
+        if (currentIndex === null) {
+          item.id = uid('mem');
+          gr.members.push(item);
+        } else {
+          item.id = gr.members[currentIndex].id || uid('mem');
+          gr.members[currentIndex] = item;
+        }
+      }
+
+      saveData();
+      renderAll();
+
+      if (currentSection === 'archiveDocs') {
+        if (activeDocId && document.getElementById('view-archive-doc').classList.contains('active')) {
+          openArchiveDoc(activeDocId);
+        } else if (activeArchiveCategory && document.getElementById('view-archive-category').classList.contains('active')) {
+          openArchiveCategory(activeArchiveCategory);
+        }
+      }
+
+      if (activeStationId) {
+        if (activeGroupId && document.getElementById('view-group-detail').classList.contains('active')) {
+          openGroupDetail(activeGroupId);
+        } else if (document.getElementById('view-station-detail').classList.contains('active')) {
+          openStationDetail(activeStationId);
+        }
+      }
+
+      closeModal();
+    }
+
+    function deleteStation(idx) {
+      if (!confirm('Удалить станцию и все её группы?')) return;
+      siteData.stations.splice(idx, 1);
+      saveData();
+      renderAll();
+    }
+
+    function deleteGroup(idx) {
+      const st = siteData.stations.find(s => s.id === activeStationId);
+      if (!st) return;
+      if (!confirm('Удалить эту группу и всех её членов?')) return;
+      st.groups.splice(idx, 1);
+      saveData();
+      renderAll();
+      openStationDetail(activeStationId);
+    }
+
+    function deleteMember(idx) {
+      const st = siteData.stations.find(s => s.id === activeStationId);
+      if (!st) return;
+      const gr = st.groups.find(g => g.id === activeGroupId);
+      if (!gr) return;
+      if (!confirm('Удалить этого члена отряда?')) return;
+      gr.members.splice(idx, 1);
+      saveData();
+      renderAll();
+      openGroupDetail(activeGroupId);
+    }
+
+    function downloadHTML() {
+      const clone = document.documentElement.cloneNode(true);
+      const dataScript = clone.querySelector('#site-data');
+      if (dataScript) {
+        dataScript.textContent = JSON.stringify(siteData, null, 2);
+      }
+      const modal = clone.querySelector('#editor-modal');
+      if (modal) modal.classList.add('hidden');
+      const gate = clone.querySelector('#lime-gate-overlay');
+      if (gate) gate.classList.add('hidden');
+
+      const pub = clone.querySelector('#public-layer');
+      if (pub) pub.classList.remove('hidden');
+      const sec = clone.querySelector('#secret-layer');
+      if (sec) sec.classList.add('hidden');
+
+      clone.querySelectorAll('.view-page').forEach(el => el.classList.remove('active'));
+      const aboutView = clone.querySelector('#view-about');
+      if (aboutView) aboutView.classList.add('active');
+      clone.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+      const firstTab = clone.querySelector('.tab-btn');
+      if (firstTab) firstTab.classList.add('active');
+
+      const html = '<!DOCTYPE html>\n' + clone.outerHTML;
+      const blob = new Blob([html], { type: 'text/html;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'index.html';
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function downloadJSON() {
+      const blob = new Blob([JSON.stringify(siteData, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'polog_backup.json';
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    loadData();
+  </script>
+</body>
+</html>
