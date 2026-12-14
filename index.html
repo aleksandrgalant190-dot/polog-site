@@ -32,6 +32,13 @@
     a { color: var(--cyan); text-decoration: none; }
     .hidden { display: none !important; }
 
+    /* Режим "только чтение" для опубликованного сайта */
+    body.readonly-mode .card-admin-bar,
+    body.readonly-mode .add-btn,
+    body.readonly-mode .btn-download {
+      display: none !important;
+    }
+
     /* ========== ПУБЛИЧНЫЙ САЙТ (1) ========== */
     header.public-header {
       display: flex;
@@ -1137,8 +1144,8 @@
           <span>Подразделение Оперативной Ликвидации Открытых Гнёзд</span>
         </div>
         <div class="terminal-actions">
-          <button class="terminal-btn save-btn" onclick="downloadHTML()">Скачать index.html</button>
-          <button class="terminal-btn" onclick="downloadJSON()">Резерв JSON</button>
+          <button class="terminal-btn save-btn btn-download" onclick="downloadHTML()">Скачать index.html</button>
+          <button class="terminal-btn btn-download" onclick="downloadJSON()">Резерв JSON</button>
           <button class="terminal-btn" onclick="lockTerminal()">Заблокировать</button>
           <button class="terminal-btn" onclick="closeSecretLayer()">Выйти на сайт</button>
         </div>
@@ -1461,13 +1468,11 @@
     <div class="modal-box">
       <h3 id="modal-title">РЕДАКТИРОВАНИЕ</h3>
 
-      <!-- Общие поля: Заголовок -->
       <div class="form-group">
         <label>Заголовок / Название</label>
         <input type="text" id="f-title" placeholder="Например: Объект «Тень» / Отчёт по сектору 3">
       </div>
 
-      <!-- Поля для Сущностей / Станций / Групп / Участников -->
       <div class="form-group std-meta-group">
         <label id="lbl-meta1">Строка 1 (источник / роль / дата)</label>
         <input type="text" id="f-meta1" placeholder="Например: Источник: Открытое гнездо">
@@ -1478,7 +1483,6 @@
         <input type="text" id="f-meta2" placeholder="Например: Локация: Сектор 4">
       </div>
 
-      <!-- Специальные поля для Архивных документов -->
       <div id="archive-fields" class="hidden">
         <div class="form-group">
           <label>Категория документа</label>
@@ -1519,13 +1523,11 @@
         </div>
       </div>
 
-      <!-- Поле основного текста / описания -->
       <div class="form-group">
         <label id="lbl-desc">Описание / Полный текст документа</label>
         <textarea id="f-desc" placeholder="Текст описания или полный текст приказа..."></textarea>
       </div>
 
-      <!-- Уровень угрозы для сущностей -->
       <div class="form-group" id="threat-group">
         <label>Уровень угрозы (для сущностей)</label>
         <select id="f-threat" onchange="syncThreatToBadge()">
@@ -1537,7 +1539,6 @@
         </select>
       </div>
 
-      <!-- Статус / бейдж (для всех кроме сущностей) -->
       <div class="form-group" id="badge-text-group">
         <label>Текст статуса / бейджа</label>
         <input type="text" id="f-badge" placeholder="Например: АКТИВЕН / В СИЛЕ / ЗАКРЫТО">
@@ -1554,7 +1555,6 @@
         </select>
       </div>
 
-      <!-- Картинка -->
       <div class="form-group">
         <label>Картинка / Схема (необязательно)</label>
         <input type="file" id="f-image" accept="image/*" onchange="previewImage(event)">
@@ -1570,7 +1570,7 @@
     </div>
   </div>
 
-  <!-- Встроенные стартовые данные (с 7 шаблонами архива) -->
+  <!-- Встроенные стартовые данные (тот же v8) -->
   <script id="site-data" type="application/json">
   {
     "entities": [
@@ -1843,6 +1843,12 @@
   </script>
 
   <script>
+    // ==== ОПРЕДЕЛЕНИЕ РЕЖИМА (ЛОКАЛЬНО / ОНЛАЙН) ====
+    const IS_LOCAL = window.location.protocol === 'file:';
+    if (!IS_LOCAL) {
+      document.body.classList.add('readonly-mode');
+    }
+
     const STORAGE_KEY = 'polog_site_data_v8';
     const publicLayer = document.getElementById('public-layer');
     const secretLayer = document.getElementById('secret-layer');
@@ -1876,22 +1882,25 @@
     }
 
     function loadData() {
-      const saved = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('polog_site_data_v7');
-      if (saved) {
-        try {
-          siteData = JSON.parse(saved);
-        } catch (e) {
+      // В онлайн-режиме всегда берём встроенные данные, чтобы у посетителей не кэшировались чужие правки
+      if (!IS_LOCAL) {
+        siteData = JSON.parse(document.getElementById('site-data').textContent);
+      } else {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          try {
+            siteData = JSON.parse(saved);
+          } catch (e) {
+            siteData = JSON.parse(document.getElementById('site-data').textContent);
+          }
+        } else {
           siteData = JSON.parse(document.getElementById('site-data').textContent);
         }
-      } else {
-        siteData = JSON.parse(document.getElementById('site-data').textContent);
       }
+
       if (!siteData.entities) siteData.entities = [];
       if (!siteData.stations) siteData.stations = [];
-      if (!siteData.archiveDocs) {
-        // если в старых данных был archive, переносим/очищаем
-        siteData.archiveDocs = [];
-      }
+      if (!siteData.archiveDocs) siteData.archiveDocs = [];
 
       siteData.stations.forEach(st => {
         if (!st.id) st.id = uid('st');
@@ -1909,6 +1918,7 @@
     }
 
     function saveData() {
+      if (!IS_LOCAL) return; // В онлайне не сохраняем ничего
       localStorage.setItem(STORAGE_KEY, JSON.stringify(siteData));
     }
 
@@ -2021,7 +2031,7 @@
       });
 
       if (indexed.length === 0) {
-        container.innerHTML = '<p style="color:#b8ccd9; font-family:monospace; font-size:14px;">В этом уровне пока нет сущностей. Нажмите «+ Добавить сущность».</p>';
+        container.innerHTML = '<p style="color:#b8ccd9; font-family:monospace; font-size:14px;">В этом уровне пока нет сущностей.</p>';
         return;
       }
 
@@ -2052,6 +2062,7 @@
     }
 
     function deleteEntity(idx) {
+      if (!IS_LOCAL) return;
       if (!confirm('Удалить эту сущность?')) return;
       siteData.entities.splice(idx, 1);
       saveData();
@@ -2065,7 +2076,7 @@
       const stations = siteData.stations || [];
 
       if (stations.length === 0) {
-        container.innerHTML = '<p style="color:#b8ccd9; font-family:monospace; font-size:14px;">Станций пока нет. Нажмите «+ Добавить станцию».</p>';
+        container.innerHTML = '<p style="color:#b8ccd9; font-family:monospace; font-size:14px;">Станций пока нет.</p>';
         return;
       }
 
@@ -2243,7 +2254,7 @@
       });
 
       if (indexed.length === 0) {
-        container.innerHTML = '<p style="color:#b8ccd9; font-family:monospace; font-size:14px;">В этой категории пока нет документов. Нажмите «+ Добавить документ».</p>';
+        container.innerHTML = '<p style="color:#b8ccd9; font-family:monospace; font-size:14px;">В этой категории пока нет документов.</p>';
         return;
       }
 
@@ -2319,6 +2330,7 @@
     }
 
     function deleteArchiveDoc(idx) {
+      if (!IS_LOCAL) return;
       if (!confirm('Удалить этот документ?')) return;
       siteData.archiveDocs.splice(idx, 1);
       saveData();
@@ -2369,6 +2381,7 @@
 
     // ===== МОДАЛКА =====
     function openModal(section, idx = null) {
+      if (!IS_LOCAL) return; // В онлайне редактирование заблокировано
       currentSection = section;
       currentIndex = idx;
       const modal = document.getElementById('editor-modal');
@@ -2520,6 +2533,8 @@
     }
 
     function saveCard() {
+      if (!IS_LOCAL) return;
+
       const isArchiveDoc = (currentSection === 'archiveDocs');
 
       const baseItem = {
@@ -2644,6 +2659,7 @@
     }
 
     function deleteStation(idx) {
+      if (!IS_LOCAL) return;
       if (!confirm('Удалить станцию и все её группы?')) return;
       siteData.stations.splice(idx, 1);
       saveData();
@@ -2651,6 +2667,7 @@
     }
 
     function deleteGroup(idx) {
+      if (!IS_LOCAL) return;
       const st = siteData.stations.find(s => s.id === activeStationId);
       if (!st) return;
       if (!confirm('Удалить эту группу и всех её членов?')) return;
@@ -2661,6 +2678,7 @@
     }
 
     function deleteMember(idx) {
+      if (!IS_LOCAL) return;
       const st = siteData.stations.find(s => s.id === activeStationId);
       if (!st) return;
       const gr = st.groups.find(g => g.id === activeGroupId);
@@ -2673,6 +2691,7 @@
     }
 
     function downloadHTML() {
+      if (!IS_LOCAL) return;
       const clone = document.documentElement.cloneNode(true);
       const dataScript = clone.querySelector('#site-data');
       if (dataScript) {
@@ -2706,6 +2725,7 @@
     }
 
     function downloadJSON() {
+      if (!IS_LOCAL) return;
       const blob = new Blob([JSON.stringify(siteData, null, 2)], { type: 'application/json' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
